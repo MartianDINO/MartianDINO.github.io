@@ -103,13 +103,16 @@
   .s-mica{background:var(--agar);width:250px;transform:rotate(-6deg)}
   .s-niser{background:var(--litmus);color:#fff;width:270px;transform:rotate(5deg)}
   .s-kvpy{background:var(--stain);width:230px;transform:rotate(-3deg)}
+  .s-art{background:#fff;padding:8px 8px 6px;margin:0}
+  .s-art img{display:block;border:2px solid #000;height:auto}
+  .s-art figcaption{font-size:12px;font-weight:700;margin-top:5px;font-style:italic}
   .l-mica{top:96px;right:7%}
   .l-niser{top:300px;right:2%}
   .l-kvpy{top:520px;right:14%}
   .l-petri{top:610px;right:33%}
   .l-flask{top:44px;right:26%}
-  .l-hex{top:640px;right:2%}
-  .l-dot1{top:118px;right:44%}
+  .l-fish{top:575px;right:1%}.l-fish img{width:165px;height:165px}
+  .l-cat{top:210px;right:19%}
 
   /* scroll-linked band */
   .band{background:var(--ink);color:var(--paper);border-bottom:var(--b);overflow:hidden;padding:18px 0}
@@ -195,10 +198,11 @@
   /* art */
   #art{background:var(--stain);color:#000}
   #art h2{color:#000}
-  .gallery{columns:3 280px;column-gap:22px}
-  .piece{break-inside:avoid;margin:0 0 22px;cursor:zoom-in;border:3px solid #000;border-radius:var(--r);background:#fff;box-shadow:8px 8px 0 #000;display:block;width:100%;padding:0;text-align:left;color:#000;font:inherit;overflow:hidden}
-  .piece img,.piece .ph{display:block;width:100%;height:auto;border-bottom:3px solid #000}
-  .piece .ph{aspect-ratio:var(--ar,4/5)}
+  .art-intro{font-size:19px;max-width:52ch;margin:-12px 0 40px;font-weight:600}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+  .piece .fig{display:block;font-size:13px;font-style:italic;font-weight:700}
+  .piece{margin:0;cursor:zoom-in;border:3px solid #000;border-radius:var(--r);background:#fff;box-shadow:8px 8px 0 #000;display:block;width:100%;padding:0;text-align:left;color:#000;font:inherit;overflow:hidden}
+  .piece img,.piece .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:3px solid #000}
   .piece figcaption{padding:12px 16px;font-size:15px}
   .piece figcaption b{font-stretch:112%;font-size:18px;display:block}
   .lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
@@ -216,6 +220,11 @@
   .tile h3{font-size:28px;margin-bottom:10px}
   .tile p{font-size:16px}
   .tile a{font-weight:800;text-decoration-thickness:3px;text-underline-offset:4px}
+  .thumbs{display:flex;margin-top:18px}
+  .thumbs img{width:76px;height:76px;object-fit:cover;border:3px solid #000;border-radius:var(--r);background:#fff;box-shadow:3px 3px 0 #000}
+  .thumbs img+img{margin-left:-14px}
+  .thumbs img:nth-child(1){transform:rotate(-6deg)}.thumbs img:nth-child(3){transform:rotate(5deg)}
+  .thumbs:hover img{transform:none}
   .t1{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .t2{background:var(--agar)}
   .t3{background:var(--chloro)}
@@ -245,7 +254,7 @@
     .hero .wrap{padding-bottom:40px}
     .collage{position:relative;inset:auto;height:430px;max-width:560px;margin:0 auto}
     .l-mica{top:10px;left:4%;right:auto}.l-niser{top:150px;right:4%}.l-kvpy{top:290px;left:12%;right:auto}
-    .l-petri{top:20px;right:8%}.l-flask,.l-hex,.l-dot1{display:none}
+    .l-petri{top:20px;right:8%}.l-flask,.l-cat,.l-petri{display:none}.l-fish{top:0;right:4%}.l-fish img{width:120px;height:120px}
     .about,.off{grid-template-columns:1fr}
     .skill:nth-child(n){grid-column:span 12}
     .projects{grid-template-columns:1fr}
@@ -302,18 +311,14 @@
     <div class="layer l-petri" data-depth="-0.18">
       <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="#fff" stroke="#000" stroke-width="4"/><circle cx="75" cy="75" r="56" fill="#FFC93C" stroke="#000" stroke-width="3"/><circle cx="55" cy="60" r="9" fill="#FF3EA5" stroke="#000" stroke-width="3"/><circle cx="92" cy="54" r="6" fill="#00C875" stroke="#000" stroke-width="3"/><circle cx="85" cy="95" r="11" fill="#3D5AFE" stroke="#000" stroke-width="3"/><circle cx="56" cy="96" r="5" fill="#fff" stroke="#000" stroke-width="3"/></svg>
     </div>
+    <div class="layer l-cat" data-depth="0.2"><figure class="sticker s-art" style="transform:rotate(-8deg)"><img src="art/neon-cat.jpg" alt="" width="150" height="150"><figcaption>Fig. 5, Neon cat</figcaption></figure></div>
     <div class="layer l-mica" data-depth="0.28"><div class="sticker s-mica"><b>MICA</b><small>PGDM, Ahmedabad<br>2024–26</small></div></div>
     <div class="layer l-niser" data-depth="0.12"><div class="sticker s-niser"><b>NISER</b><small>Integrated M.Sc., Life Sciences<br>CGPA 8.85</small></div></div>
     <div class="layer l-kvpy" data-depth="0.42"><div class="sticker s-kvpy"><b>KVPY</b><small>DST Fellow and<br>INSPIRE Scholar</small></div></div>
     <div class="layer l-flask" data-depth="-0.3">
       <svg width="120" height="150" viewBox="0 0 120 150"><path d="M44 8h32M48 8v44L12 130a8 8 0 0 0 7 12h82a8 8 0 0 0 7-12L72 52V8" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M27 100h66l15 30a8 8 0 0 1-7 12H19a8 8 0 0 1-7-12z" fill="#00C875" stroke="#000" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="118" r="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="70" cy="86" r="4" fill="#fff" stroke="#000" stroke-width="3"/></svg>
     </div>
-    <div class="layer l-hex" data-depth="0.55">
-      <svg width="110" height="100" viewBox="0 0 110 100"><polygon points="28,4 82,4 106,50 82,96 28,96 4,50" fill="#3D5AFE" stroke="#000" stroke-width="4"/><polygon points="40,26 70,26 84,50 70,74 40,74 26,50" fill="none" stroke="#fff" stroke-width="4"/></svg>
-    </div>
-    <div class="layer l-dot1" data-depth="0.7">
-      <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="#FF3EA5" stroke="#000" stroke-width="4"/></svg>
-    </div>
+    <div class="layer l-fish" data-depth="0.55"><figure class="sticker s-art" style="transform:rotate(4deg)"><img src="art/new-year-old-fish.jpg" alt="" width="190" height="190"><figcaption>Fig. 2, New year old fish</figcaption></figure></div>
   </div>
 </header>
 
@@ -420,7 +425,11 @@
 
 <section id="art" data-section="art" hidden>
   <div class="wrap">
-    <h2>Paintings and artwork.</h2>
+    <div class="head-row">
+      <h2>Paintings and artwork.</h2>
+      <a class="btn white" id="art-ig" href="https://www.instagram.com/dinosaurs.layed.eggs/" target="_blank" rel="noopener">More on Instagram</a>
+    </div>
+    <p class="art-intro">Digital paintings, ink drawings, watercolour and acrylic. Most started as daily drawing challenges. Select any piece to see it full size.</p>
     <div class="gallery" id="gallery"></div>
   </div>
 </section>
@@ -442,7 +451,8 @@
         <p>My research-driven Instagram, where I take a topic apart properly and then make it fun to read. Video is coming next.</p>
         <p style="margin-top:14px"><a href="https://www.instagram.com/arnab.pa1/" target="_blank" rel="noopener">Follow @arnab.pa1 on Instagram</a></p>
       </div>
-      <div class="tile t2"><h3>Painting</h3><p>Where the design habit started, long before brand guidelines.</p></div>
+      <div class="tile t2"><h3>Painting</h3><p>Where the design habit started, long before brand guidelines.</p>
+        <a class="thumbs" href="#art" data-section="art" hidden aria-label="See the art gallery"><img src="art/apple.jpg" alt="" loading="lazy"><img src="art/raven.jpg" alt="" loading="lazy"><img src="art/sailboat.jpg" alt="" loading="lazy"></a></div>
       <div class="tile t3"><h3>Photography and reading</h3><p>Film looks, mostly. That's how FilmCam happened.</p></div>
     </div>
   </div>
@@ -538,7 +548,7 @@ document.getElementById('y').textContent = new Date().getFullYear();
     const meta = p => [p.medium, p.year].filter(Boolean).map(esc).join(', ');
     document.getElementById('gallery').innerHTML = pieces.map((p, i) =>
       '<button class="piece" data-i="' + i + '" aria-label="View ' + esc(p.title) + '">' + media(p) +
-      '<figcaption><b>' + esc(p.title) + '</b>' + meta(p) + '</figcaption></button>').join('');
+      '<figcaption><span class="fig">Fig. ' + (i + 1) + '</span><b>' + esc(p.title) + '</b>' + meta(p) + '</figcaption></button>').join('');
 
     const lb = document.getElementById('lightbox');
     let cur = 0;
@@ -546,7 +556,7 @@ document.getElementById('y').textContent = new Date().getFullYear();
       cur = (i + pieces.length) % pieces.length;
       const p = pieces[cur];
       document.getElementById('lb-media').innerHTML = media(p);
-      document.getElementById('lb-cap').innerHTML = '<b>' + esc(p.title) + '</b>' + meta(p);
+      document.getElementById('lb-cap').innerHTML = '<b>Fig. ' + (cur + 1) + ', ' + esc(p.title) + '</b>' + meta(p);
       lb.classList.add('open');
     };
     const close = () => lb.classList.remove('open');

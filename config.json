@@ -17,8 +17,160 @@
     "maxPosts": 4
   },
   "art": {
-    "enabled": false,
-    "pieces": []
+    "enabled": true,
+    "instagram": "https://www.instagram.com/dinosaurs.layed.eggs/",
+    "pieces": [
+      {
+        "file": "art/angel.jpg",
+        "title": "Angel",
+        "year": "2023",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/new-year-old-fish.jpg",
+        "title": "New year old fish",
+        "year": "2025",
+        "medium": "Digital drawing"
+      },
+      {
+        "file": "art/apple.jpg",
+        "title": "Apple",
+        "year": "2026",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/raven.jpg",
+        "title": "Raven",
+        "year": "2021",
+        "medium": "Watercolour"
+      },
+      {
+        "file": "art/neon-cat.jpg",
+        "title": "Neon cat",
+        "year": "2025",
+        "medium": "Digital drawing"
+      },
+      {
+        "file": "art/sailboat.jpg",
+        "title": "Sailboat",
+        "year": "2024",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/gas-mask-glow.jpg",
+        "title": "Gas mask",
+        "year": "2022",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/can-they.jpg",
+        "title": "Can they?",
+        "year": "2025",
+        "medium": "Acrylic on canvas"
+      },
+      {
+        "file": "art/above-the-clouds.jpg",
+        "title": "Above the clouds",
+        "year": "2024",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/demon.jpg",
+        "title": "Demon",
+        "year": "2023",
+        "medium": "Digital ink"
+      },
+      {
+        "file": "art/kitten.jpg",
+        "title": "Kitten",
+        "year": "2022",
+        "medium": "Pencil on paper"
+      },
+      {
+        "file": "art/admiring-the-light.jpg",
+        "title": "Admiring the light",
+        "year": "2025",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/path.jpg",
+        "title": "Path",
+        "year": "2023",
+        "medium": "Digital ink"
+      },
+      {
+        "file": "art/expired-color-core.jpg",
+        "title": "Expired color core",
+        "year": "2025",
+        "medium": "Acrylic on canvas"
+      },
+      {
+        "file": "art/find-your-tree.jpg",
+        "title": "Find your tree",
+        "year": "2024",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/map.jpg",
+        "title": "Map",
+        "year": "2023",
+        "medium": "Digital ink and colour"
+      },
+      {
+        "file": "art/puppy.jpg",
+        "title": "Puppy",
+        "year": "2021",
+        "medium": "Pencil and coloured pencil"
+      },
+      {
+        "file": "art/clouds.jpg",
+        "title": "Clouds",
+        "year": "2026",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/hand-in-space.jpg",
+        "title": "Hand in space",
+        "year": "2021",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/gas-mask-sketch.jpg",
+        "title": "Gas mask sketch",
+        "year": "2025",
+        "medium": "Digital drawing"
+      },
+      {
+        "file": "art/art.jpg",
+        "title": "Art?",
+        "year": "2025",
+        "medium": "Acrylic, miniature"
+      },
+      {
+        "file": "art/spiders.jpg",
+        "title": "Spiders",
+        "year": "2023",
+        "medium": "Digital ink"
+      },
+      {
+        "file": "art/daytime-moon.jpg",
+        "title": "Daytime moon",
+        "year": "2024",
+        "medium": "Digital painting"
+      },
+      {
+        "file": "art/sprout.jpg",
+        "title": "Sprout",
+        "year": "2023",
+        "medium": "Digital sketch"
+      },
+      {
+        "file": "art/messi.jpg",
+        "title": "Messi",
+        "year": "2019",
+        "medium": "Watercolour"
+      }
+    ]
   },
   "contactForm": {
     "enabled": false,
