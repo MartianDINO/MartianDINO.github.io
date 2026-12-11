@@ -116,9 +116,9 @@
 
   /* scroll-linked band */
   .band{background:var(--ink);color:var(--paper);border-bottom:var(--b);overflow:hidden;padding:18px 0}
+  .band{background:#000!important;color:#FBFBF7}
+  .band .lane i{font-style:normal;color:#555;font-weight:400}
   .band .lane{display:flex;gap:28px;white-space:nowrap;font-stretch:125%;font-weight:900;font-size:clamp(28px,4vw,50px);line-height:1.15;will-change:transform}
-  .band .lane span:nth-child(odd){color:var(--agar)}
-  .band .lane + .lane span:nth-child(odd){color:var(--stain)}
 
   /* sections */
   section{padding:104px 0;border-bottom:var(--b)}
@@ -447,7 +447,7 @@
   <div class="pin">
     <div class="wrap pin-head">
       <div class="head-row"><h2>Posters, decks and a magazine.</h2></div>
-      <p class="art-intro">Pitch decks and brand analysis from MICA, then design work from NISER clubs and fests and the <em>Inventa</em> science magazine. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any piece to see it larger.</span></p>
+      <p class="art-intro">Pitch decks from MICA (Earthful, HUL, Netflix, VAYU), then design work from NISER clubs and fests and the <em>Inventa</em> science magazine. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any piece to see it larger.</span></p>
     </div>
     <div class="viewport"><div class="track" id="design-track"></div></div>
     <div class="wrap pin-foot" aria-hidden="true">
@@ -941,13 +941,18 @@ document.getElementById('y').textContent = new Date().getFullYear();
     const fresh = opts.filter(o => !used.has(o));
     const v = pick(fresh.length ? fresh : opts); used.add(v); el.textContent = v;
   });
-  /* 2. the scrolling band: two random pairs from a pool */
-  const pairs = shuffle([['Lab bench','Boardroom'],['Data','Story'],['Pipette','Press release'],['Hypothesis','Headline'],
-    ['Petri dish','Pitch deck'],['Microscope','Megaphone'],['Abstract','Ad copy'],['Peer review','Press review'],['Lab notes','Brand notes']]);
+  /* 2. the scrolling band: a long shuffled run of words, different every visit */
+  const lab = ['Hypothesis','Pipette','Petri dish','Microscope','p-value','Peer review','Control group','Centrifuge','Gut microbiome',
+    'Neurons','Abstract','Lab notes','Sample size','Double blind','Agar','Gel stain','Litmus','Placebo','Citation','Dopamine'];
+  const desk = ['Headline','Press release','Pitch deck','Brand voice','Positioning','Tagline','Campaign','Media list','Insight',
+    'Story','Launch','Moodboard','Copy','Semiotics','Brief','Op-ed','Reel','Spreadsheet','Watercolour','Film look'];
   const lanes = document.querySelectorAll('.band .lane');
+  const colours = ['var(--agar)', '#FBFBF7', 'var(--stain)', '#FBFBF7', 'var(--chloro)', '#FBFBF7'];
   lanes.forEach((lane, k) => {
-    const [x, y] = pairs[k]; const reps = k ? 5 : 4;
-    lane.innerHTML = Array.from({length: reps}, () => '<span>' + x + '</span><span>' + y + '</span>').join('');
+    /* mix both worlds in each row, so it reads as one person's head, not two lists */
+    const words = shuffle([...shuffle(lab).slice(0, 9), ...shuffle(desk).slice(0, 9)]);
+    const off = Math.floor(Math.random() * colours.length);
+    lane.innerHTML = words.map((w, i) => '<span style="color:' + colours[(i + off + k) % colours.length] + '">' + w + '</span>').join('<i aria-hidden="true">/</i>');
   });
   /* 3. hand-placed look: each card gets its own small tilt and drop */
   const tilt = () => {
