@@ -264,6 +264,36 @@
     "enabled": true,
     "items": [
       {
+        "file": "design/vayu1.jpg",
+        "title": "VAYU: Thermal Wellness",
+        "note": "Pitch deck for climate-adaptive shapewear, MICA",
+        "year": "2026"
+      },
+      {
+        "file": "design/vayu2.jpg",
+        "title": "VAYU, product slide",
+        "note": "Introducing the Cryo-Sculpt fabric",
+        "year": "2026"
+      },
+      {
+        "file": "design/vayu3.jpg",
+        "title": "VAYU, market slide",
+        "note": "Sizing the market",
+        "year": "2026"
+      },
+      {
+        "file": "design/hul1.jpg",
+        "title": "Cultural analysis for HUL",
+        "note": "Men's grooming, the context slide. MICA team project",
+        "year": "2025"
+      },
+      {
+        "file": "design/hul2.jpg",
+        "title": "Semiotic ad analysis",
+        "note": "Reading a Man Company ad on three levels",
+        "year": "2025"
+      },
+      {
         "file": "design/inventa1.jpg",
         "title": "Inventa, issue cover",
         "note": "Science magazine across 10 national institutes",
@@ -278,7 +308,7 @@
       {
         "file": "design/placement.jpg",
         "title": "NISER placement brochure",
-        "note": "Cover for the 2022 brochure sent to recruiters",
+        "note": "The cover recruiters saw in 2022",
         "year": "2022"
       },
       {
@@ -318,39 +348,9 @@
         "year": "2022"
       },
       {
-        "file": "design/vayu1.jpg",
-        "title": "VAYU: Thermal Wellness",
-        "note": "Pitch deck for climate-adaptive shapewear, MICA",
-        "year": "2026"
-      },
-      {
-        "file": "design/vayu2.jpg",
-        "title": "VAYU, product slide",
-        "note": "Introducing the Cryo-Sculpt fabric",
-        "year": "2026"
-      },
-      {
-        "file": "design/vayu3.jpg",
-        "title": "VAYU, market slide",
-        "note": "Market opportunity overview",
-        "year": "2026"
-      },
-      {
-        "file": "design/hul1.jpg",
-        "title": "Cultural analysis for HUL",
-        "note": "Context setting for men’s grooming, MICA team project",
-        "year": "2025"
-      },
-      {
-        "file": "design/hul2.jpg",
-        "title": "Semiotic ad analysis",
-        "note": "The Man Company film, three-level reading",
-        "year": "2025"
-      },
-      {
         "file": "design/blnc.jpg",
         "title": "Blanc Kanvass mark",
-        "note": "Logo for my personal brand",
+        "note": "The logo I made for my own brand",
         "year": "2026"
       },
       {
@@ -360,5 +360,15 @@
         "year": "2026"
       }
     ]
+  },
+  "longform": {
+    "enabled": false,
+    "topics": [
+      "Science",
+      "Politics",
+      "Marketing",
+      "Psychology"
+    ],
+    "items": []
   }
 }

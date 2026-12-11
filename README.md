@@ -16,6 +16,7 @@ Open **https://martiandino.github.io/?preview** to see every hidden section with
 | **CV download** (hero + contact) | Upload your CV as `cv.pdf` (**Add file → Upload files**), then `cv`: `enabled: true` |
 | **Case studies** | Add entries to `caseStudies.items` (format below), then `enabled: true` |
 | **Writing** (Substack) | `writing`: paste your Substack address in `substackUrl`, `enabled: true`. Posts refresh daily at 7:00 IST, or straight away via **Actions → Update writing from Substack → Run workflow** |
+| **Longform essays** | Add entries to `longform.items` (format below), then `enabled: true`. Visitors can filter by Science, Politics, Marketing or Psychology; a new topic name you use gets its own filter automatically |
 | **Art gallery** | Upload images into an `art/` folder, add entries to `art.pieces` (format below), `enabled: true` |
 | **Contact form** | Sign up free at formspree.io, create a form, copy its ID (the part after `/f/`, e.g. `xyzabcde`) into `contactForm.formspreeId`, `enabled: true` |
 | **Visitor analytics** | Sign up free at goatcounter.com. Your code is the first part of your dashboard address (`arnab` in `arnab.goatcounter.com`). Put it in `analytics.goatcounterCode` |
@@ -45,3 +46,15 @@ The first case study opens automatically. Leave `metrics` as `[]` if you have no
 JPGs under about 500 KB keep the page fast.
 
 To hide anything again, set `enabled` back to `false`.
+
+### Longform essay format
+
+```json
+{ "title": "Why your gut has opinions", "topic": "Science", "date": "2026-11-02", "minutes": 12,
+  "excerpt": "One or two lines on what the essay argues.", "link": "https://yourname.substack.com/p/..." }
+```
+Newest essays show first. The link can point anywhere: Substack, Medium, a PDF in this repo.
+
+### What changes on each visit
+
+The scrolling band picks two word pairs from a pool, the "click to open" hints under each gallery rotate, the contact line and Longform intro have a few versions, and gallery cards land at slightly different angles. Edit the pools in `index.html` (search for `data-pick` and `pairs`).

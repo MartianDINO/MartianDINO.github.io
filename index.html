@@ -198,15 +198,28 @@
   /* art */
   #art{background:var(--stain);color:#000}
   #art h2{color:#000}
+  /* ---------- longform ---------- */
+  .lf-intro{font-size:19px;font-weight:600;max-width:34ch}
+  .lf-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .lf-chip{font:inherit;font-weight:800;font-size:15px;padding:8px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+  .lf-chip[aria-pressed="true"]{background:var(--tc,var(--ink));color:#000;border-color:#000}
+  .lf-chip[data-t="All"][aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .lf-chip:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+  .lf-list{list-style:none;display:grid;gap:18px;counter-reset:none}
+  .lf-item a{display:grid;grid-template-columns:150px 1fr auto;gap:28px;align-items:start;text-decoration:none;background:var(--card);border:var(--b);border-radius:var(--r);box-shadow:var(--sh);padding:24px 28px;transition:transform .08s,box-shadow .08s}
+  .lf-item a:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--tc,var(--ink))}
+  .lf-topic{justify-self:start;font-weight:800;font-size:14px;padding:4px 10px;border:2px solid #000;border-radius:var(--r);background:var(--tc,#fff);color:#000}
+  .lf-item h3{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+  .lf-item p{font-size:16px;max-width:62ch}
+  .lf-meta{font-weight:700;font-size:14px;text-align:right;white-space:nowrap}
+  .lf-empty{font-weight:700}
+  @media (max-width:760px){.lf-item a{grid-template-columns:1fr;gap:10px}.lf-meta{text-align:left}}
   #design{background:var(--agar);color:#000}
   #design h2,#design .art-intro,#design .count{color:#000}
   .dcard{flex:none;margin:0;padding:0;border:3px solid #000;border-radius:var(--r);background:#fff;box-shadow:8px 8px 0 #000;cursor:zoom-in;color:#000;font:inherit;text-align:left;transition:transform .15s;scroll-snap-align:center;max-width:min(80vw,760px)}
   .dcard img{display:block;height:var(--ph,clamp(200px,42vh,420px));width:auto;max-width:100%;object-fit:contain;border-bottom:3px solid #000;background:#fff}
   .dcard figcaption{padding:10px 14px;font-size:14px;width:0;min-width:100%;box-sizing:border-box}
   .dcard figcaption b{display:block;font-stretch:112%;font-size:16px}
-  .dcard:nth-child(3n+1){transform:rotate(-1deg)}
-  .dcard:nth-child(3n+2){transform:translateY(16px)}
-  .dcard:nth-child(3n){transform:rotate(1.2deg)}
   .dcard:hover,.dcard:focus-visible{transform:none}
   #photos{background:var(--litmus);color:#fff}
   #photos h2,#photos .art-intro{color:#fff}
@@ -216,8 +229,6 @@
   .shot img{display:block;height:var(--ph,clamp(220px,46vh,460px));width:auto;border-bottom:3px solid #000}
   .shot figcaption{padding:10px 14px;font-size:14px;background:#111}
   .shot figcaption b{display:block;font-stretch:112%;font-size:16px}
-  .shot:nth-child(odd){transform:translateY(-10px)}
-  .shot:nth-child(even){transform:translateY(12px)}
   .shot:hover,.shot:focus-visible{transform:none}
   /* ---------- horizontal scroller (pinned while you scroll down) ---------- */
   .hscroll{padding:0}
@@ -230,9 +241,8 @@
   .viewport::-webkit-scrollbar{display:none}
   .hscroll.pinned .viewport{overflow:hidden;scroll-snap-type:none}
   .track{display:flex;align-items:flex-start;gap:34px;width:max-content;padding:22px max(28px,calc((100vw - 1180px)/2 + 28px)) 22px;will-change:transform}
+  .track > *{transform:var(--tilt,none)}
   .track .piece{flex:none;width:auto;scroll-snap-align:center}
-  .track .piece:nth-child(odd){transform:rotate(-1.2deg)}
-  .track .piece:nth-child(even){transform:rotate(1deg) translateY(14px)}
   .track .piece:hover,.track .piece:focus-visible{transform:none}
   .piece .fig{display:block;font-size:13px;font-style:italic;font-weight:700}
   .hscroll .pin > .wrap{width:100%}
@@ -325,6 +335,7 @@
         <li data-section="cases" hidden><a href="#cases">Work</a></li>
         <li><a href="#build">Builds</a></li>
         <li data-section="design" hidden><a href="#design">Design</a></li>
+        <li data-section="longform" hidden><a href="#longform">Longform</a></li>
         <li data-section="writing" hidden><a href="#writing">Writing</a></li>
         <li><a href="#path">Path</a></li>
         <li data-section="photos" hidden><a href="#photos">Photos</a></li>
@@ -343,7 +354,7 @@
       <span class="open-to" data-section="openTo" id="open-to" hidden></span>
     </div>
     <h1><span>Scientist</span><span>turned</span><span>storyteller.</span></h1>
-    <p class="lede">I'm Arnab. I trained in life sciences, then moved into communications. Now I make complicated, science-heavy ideas clear and credible. I also build small tools on the side.</p>
+    <p class="lede">I'm Arnab. I studied life sciences for five years, then switched to communications. These days I explain science-heavy things so people actually get them, and I build small apps when I can't find one that does the job.</p>
     <div class="cta">
       <a class="btn blue" href="#build">See what I've built</a>
       <a class="btn white" href="#contact">Get in touch</a>
@@ -367,25 +378,25 @@
 </header>
 
 <div class="band" aria-hidden="true">
-  <div class="lane" data-dir="1"><span>Lab bench</span><span>Boardroom</span><span>Lab bench</span><span>Boardroom</span><span>Lab bench</span><span>Boardroom</span><span>Lab bench</span><span>Boardroom</span></div>
-  <div class="lane" data-dir="-1"><span>Data</span><span>Story</span><span>Data</span><span>Story</span><span>Data</span><span>Story</span><span>Data</span><span>Story</span><span>Data</span><span>Story</span></div>
+  <div class="lane" data-dir="1" data-pool="a"><span>Lab bench</span><span>Boardroom</span><span>Lab bench</span><span>Boardroom</span><span>Lab bench</span><span>Boardroom</span><span>Lab bench</span><span>Boardroom</span></div>
+  <div class="lane" data-dir="-1" data-pool="b"><span>Data</span><span>Story</span><span>Data</span><span>Story</span><span>Data</span><span>Story</span><span>Data</span><span>Story</span><span>Data</span><span>Story</span></div>
 </div>
 
 <section id="about">
   <div class="wrap">
-    <h2>From the lab bench to the boardroom.</h2>
+    <h2>Five years in a lab, then marketing.</h2>
     <div class="about">
-      <p class="big">I spent five years in the lab at NISER, then did my PGDM at MICA. Now I work where science, health and storytelling meet.</p>
+      <p class="big">I did an integrated M.Sc. at NISER, then a PGDM at MICA. Now I do marketing and PR for a health company, which turns out to need both degrees.</p>
       <div class="box">
-        <p>I'm an Associate Manager – Marketing in Bengaluru. I run PR across several business lines, mostly on my own. That covers content, competitive intelligence, brand compliance and strategic communications.</p>
-        <p>My science background lets me read the research, check the claims and turn quantitative or policy-heavy material into stories people want to read. I'm comfortable with numbers, and I like a good spreadsheet.</p>
+        <p>I'm an Associate Manager in marketing, based in Bengaluru. I handle PR across several business lines, mostly on my own, so I write the content, track competitors, keep the brand consistent and plan the communications.</p>
+        <p>I've read enough papers to check a claim before it goes into a press release, and a brief full of numbers or policy doesn't scare me. I also like a good spreadsheet more than I probably should.</p>
       </div>
     </div>
     <div class="skills">
-      <div class="skill"><h3>PR and media</h3><p>Press launches, pitching, speeches for leaders, and coverage measurement that stands up to scrutiny.</p></div>
-      <div class="skill"><h3>Strategy and positioning</h3><p>Competitor audits, mystery shopping, positioning against category leaders, and plans for launching new verticals.</p></div>
-      <div class="skill"><h3>Brand and creative</h3><p>Brand systems, copy and visual direction. I lead the work hands-on in Photoshop and Illustrator.</p></div>
-      <div class="skill"><h3>AI and automation</h3><p>Programmatic asset pipelines, AI-assisted research, and small apps I build myself.</p></div>
+      <div class="skill"><h3>PR and media</h3><p>Press launches, pitches, speeches for leadership, and coverage reports that hold up when someone asks where the numbers came from.</p></div>
+      <div class="skill"><h3>Strategy and positioning</h3><p>Competitor audits, mystery shopping, positioning against much bigger players, and plans for new business lines.</p></div>
+      <div class="skill"><h3>Brand and creative</h3><p>Brand systems, copy and visual direction. I still open Photoshop and Illustrator myself.</p></div>
+      <div class="skill"><h3>AI and automation</h3><p>Scripts that turn out social posts in bulk, research done with AI, and the odd app.</p></div>
     </div>
   </div>
 </section>
@@ -423,7 +434,7 @@
         <div class="top" style="background:var(--chloro)"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M16 6h34l16 16v52H16z" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M50 6v16h16M26 40h28M26 50h28M26 60h18" fill="none" stroke="#000" stroke-width="4"/></svg></div>
         <div class="body">
           <h3>PDF to Word</h3>
-          <p>A free, open-source converter that turns PDFs into Word documents and keeps the layout and formatting. I built it because the free tools kept breaking them.</p>
+          <p>A free, open-source converter that turns PDFs into Word documents and keeps the layout and formatting. I made it because every free tool I tried scrambled my files.</p>
           <div class="chips"><span class="pill">Document tools</span><span class="pill">Free engines</span><span class="pill">Open source</span></div>
           <span class="soon">Prototype, coming soon</span>
         </div>
@@ -436,13 +447,25 @@
   <div class="pin">
     <div class="wrap pin-head">
       <div class="head-row"><h2>Posters, decks and a magazine.</h2></div>
-      <p class="art-intro">Design work from NISER clubs and fests, the <em>Inventa</em> science magazine, and pitch decks from MICA. Select any piece to see it larger.</p>
+      <p class="art-intro">Pitch decks and brand analysis from MICA, then design work from NISER clubs and fests and the <em>Inventa</em> science magazine. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any piece to see it larger.</span></p>
     </div>
     <div class="viewport"><div class="track" id="design-track"></div></div>
     <div class="wrap pin-foot" aria-hidden="true">
       <div class="progress"><span class="bar"></span></div>
       <span class="count"></span>
     </div>
+  </div>
+</section>
+
+<section id="longform" data-section="longform" hidden>
+  <div class="wrap">
+    <div class="head-row">
+      <h2>Longform.</h2>
+      <p class="lf-intro" data-pick='["Longer pieces on science, politics, marketing and psychology. The ones that didn&#39;t fit in a caption.", "Science, politics, marketing and psychology, when I have more to say than a post allows.", "Essays on science, politics, marketing and psychology. Grab a coffee first."]'>Longer pieces on science, politics, marketing and psychology. The ones that didn't fit in a caption.</p>
+    </div>
+    <div class="lf-filters" role="group" aria-label="Filter essays by topic" id="lf-filters"></div>
+    <ol class="lf-list" id="lf-list"></ol>
+    <p class="lf-empty" id="lf-empty" hidden>No essays on this topic yet.</p>
   </div>
 </section>
 
@@ -462,7 +485,7 @@
     <div class="tl">
       <div class="row">
         <div class="when">2026 to now</div>
-        <div><h3>Associate Manager – Marketing</h3><div class="where"><mark>Healthcare, Bengaluru</mark></div><p>PR across several business lines, plus MarCom, integrated campaigns, market research and product launches.</p></div>
+        <div><h3>Associate Manager, Marketing</h3><div class="where"><mark>Healthcare, Bengaluru</mark></div><p>PR for several business lines, plus campaigns, market research and a product launch or two.</p></div>
       </div>
       <div class="row">
         <div class="when">2024–2026</div>
@@ -488,7 +511,7 @@
         <h2>Things I noticed.</h2>
         <a class="btn white" href="https://www.instagram.com/arnab.pa1/" target="_blank" rel="noopener">More on Instagram</a>
       </div>
-      <p class="art-intro">Photographs of light, buildings, streets and a lot of cats, mostly shot on a phone. Select any frame to see it larger.</p>
+      <p class="art-intro">Light, old buildings, streets and far too many cats, mostly shot on a phone. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any frame to see it larger.</span></p>
     </div>
     <div class="viewport"><div class="track" id="photo-track"></div></div>
     <div class="wrap pin-foot" aria-hidden="true">
@@ -505,7 +528,7 @@
         <h2>Paintings and artwork.</h2>
         <a class="btn white" id="art-ig" href="https://www.instagram.com/dinosaurs.layed.eggs/" target="_blank" rel="noopener">More on Instagram</a>
       </div>
-      <p class="art-intro">Digital paintings, ink drawings, watercolour and acrylic. Most started as daily drawing challenges. Select any piece to see it full size.</p>
+      <p class="art-intro">Digital paintings, ink, watercolour and acrylic. A lot of these began as daily drawing challenges I didn't quite finish on time. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any piece to see it full size.</span></p>
     </div>
     <div class="viewport"><div class="track" id="gallery"></div></div>
     <div class="wrap pin-foot" aria-hidden="true">
@@ -543,7 +566,7 @@
 <section id="contact">
   <div class="wrap">
     <h2>Let's talk.</h2>
-    <p class="lead">Hiring, collaborating, or you just want to talk science communication? I'm easy to reach.</p>
+    <p class="lead" data-pick='["Hiring, collaborating, or you just want to talk science communication? Email is quickest.", "Got a role, a project or a strong opinion about science writing? Email is quickest.", "If you&#39;re hiring, building something, or want a second pair of eyes on a science story, write to me."]'>Hiring, collaborating, or you just want to talk science communication? Email is quickest.</p>
     <div class="links">
       <a href="mailto:arnab8351pal@gmail.com">arnab8351pal@gmail.com</a>
       <a href="tel:+916296916703">+91 62969 16703</a>
@@ -564,7 +587,7 @@
   </div>
 </section>
 
-<footer><div class="wrap">© <span id="y">2026</span> Arnab Pal. Built by hand, hosted on GitHub Pages.</div></footer>
+<footer><div class="wrap">© <span id="y">2026</span> Arnab Pal. Hosted on GitHub Pages.</div></footer>
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
@@ -700,6 +723,44 @@ document.getElementById('y').textContent = new Date().getFullYear();
     t.addEventListener('click', e => { const b = e.target.closest('.dcard'); if (b) openD(+b.dataset.i); });
     window.__designNav = d => openD(cur + d);
     window.__hscrollRefresh && window.__hscrollRefresh();
+  }
+
+  /* ---------- Longform ---------- */
+  const lf = cfg.longform || {};
+  let essays = lf.items || [];
+  if (!essays.length && preview) {
+    essays = [
+      {title: 'Sample: why your gut has opinions', topic: 'Science', date: '2026-11-02', minutes: 12, excerpt: 'Placeholder essay. Add your own in config.json under longform.items.', link: '#'},
+      {title: 'Sample: the quiet politics of public health', topic: 'Politics', date: '2026-10-15', minutes: 18, excerpt: 'Another placeholder, to show a second topic.', link: '#'},
+      {title: 'Sample: what a brand promises when it says nothing', topic: 'Marketing', date: '2026-09-20', minutes: 9, excerpt: 'Placeholder text.', link: '#'},
+      {title: 'Sample: why we trust confident people', topic: 'Psychology', date: '2026-08-30', minutes: 14, excerpt: 'Placeholder text.', link: '#'}
+    ];
+  }
+  if ((lf.enabled || preview) && essays.length) {
+    show('longform');
+    const tc = {Science: 'var(--chloro)', Politics: 'var(--stain)', Marketing: 'var(--agar)', Psychology: 'var(--litmus)'};
+    const topics = ['All', ...new Set([...(lf.topics || []), ...essays.map(e => e.topic).filter(Boolean)])];
+    const filters = document.getElementById('lf-filters'), list = document.getElementById('lf-list'), empty = document.getElementById('lf-empty');
+    filters.innerHTML = topics.map(t => '<button class="lf-chip" data-t="' + esc(t) + '" aria-pressed="' + (t === 'All') + '" style="--tc:' + (tc[t] || '#fff') + '">' + esc(t) + '</button>').join('');
+    const render = t => {
+      const shown = essays.filter(e => t === 'All' || e.topic === t)
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      list.innerHTML = shown.map(e => {
+        const d = e.date ? new Date(e.date).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
+        const meta = [d, e.minutes ? e.minutes + ' min read' : ''].filter(Boolean).join('<br>');
+        return '<li class="lf-item" style="--tc:' + (tc[e.topic] || '#fff') + '"><a href="' + esc(e.link || '#') + '"' + (/^https?:/.test(e.link || '') ? ' target="_blank" rel="noopener"' : '') + '>' +
+          '<span class="lf-topic">' + esc(e.topic || 'Essay') + '</span>' +
+          '<div><h3>' + esc(e.title) + '</h3>' + (e.excerpt ? '<p>' + esc(e.excerpt) + '</p>' : '') + '</div>' +
+          '<span class="lf-meta">' + meta + '</span></a></li>';
+      }).join('');
+      empty.hidden = shown.length > 0;
+    };
+    filters.addEventListener('click', ev => {
+      const b = ev.target.closest('.lf-chip'); if (!b) return;
+      filters.querySelectorAll('.lf-chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+      render(b.dataset.t);
+    });
+    render('All');
   }
 
   /* ---------- Open to ---------- */
@@ -867,6 +928,40 @@ document.getElementById('y').textContent = new Date().getFullYear();
   addEventListener('resize', layout);
   window.__hscrollRefresh = layout;
   layout();
+})();
+
+/* ---------- Light randomisation: the page shouldn't read the same twice ---------- */
+(function () {
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  /* 1. one-of-many lines; sibling hints never repeat each other */
+  const used = new Set();
+  document.querySelectorAll('[data-pick]').forEach(el => {
+    let opts; try { opts = JSON.parse(el.dataset.pick); } catch (e) { return; }
+    const fresh = opts.filter(o => !used.has(o));
+    const v = pick(fresh.length ? fresh : opts); used.add(v); el.textContent = v;
+  });
+  /* 2. the scrolling band: two random pairs from a pool */
+  const pairs = shuffle([['Lab bench','Boardroom'],['Data','Story'],['Pipette','Press release'],['Hypothesis','Headline'],
+    ['Petri dish','Pitch deck'],['Microscope','Megaphone'],['Abstract','Ad copy'],['Peer review','Press review'],['Lab notes','Brand notes']]);
+  const lanes = document.querySelectorAll('.band .lane');
+  lanes.forEach((lane, k) => {
+    const [x, y] = pairs[k]; const reps = k ? 5 : 4;
+    lane.innerHTML = Array.from({length: reps}, () => '<span>' + x + '</span><span>' + y + '</span>').join('');
+  });
+  /* 3. hand-placed look: each card gets its own small tilt and drop */
+  const tilt = () => {
+    document.querySelectorAll('.track > *').forEach(el => {
+      if (el.dataset.tilted) return; el.dataset.tilted = 1;
+      const r = (Math.random() * 3 - 1.5).toFixed(2), y = Math.round(Math.random() * 28 - 12);
+      el.style.setProperty('--tilt', 'rotate(' + r + 'deg) translateY(' + y + 'px)');
+    });
+  };
+  tilt(); window.addEventListener('load', tilt); setTimeout(tilt, 1500);
+  /* 4. stickers in the hero land at slightly different angles */
+  document.querySelectorAll('.collage .sticker').forEach(el => {
+    el.style.rotate = (Math.random() * 4 - 2).toFixed(1) + 'deg';
+  });
 })();
 </script>
 </body>
