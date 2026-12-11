@@ -198,6 +198,16 @@
   /* art */
   #art{background:var(--stain);color:#000}
   #art h2{color:#000}
+  #design{background:var(--agar);color:#000}
+  #design h2,#design .art-intro,#design .count{color:#000}
+  .dcard{flex:none;margin:0;padding:0;border:3px solid #000;border-radius:var(--r);background:#fff;box-shadow:8px 8px 0 #000;cursor:zoom-in;color:#000;font:inherit;text-align:left;transition:transform .15s;scroll-snap-align:center;max-width:min(80vw,760px)}
+  .dcard img{display:block;height:var(--ph,clamp(200px,42vh,420px));width:auto;max-width:100%;object-fit:contain;border-bottom:3px solid #000;background:#fff}
+  .dcard figcaption{padding:10px 14px;font-size:14px;width:0;min-width:100%;box-sizing:border-box}
+  .dcard figcaption b{display:block;font-stretch:112%;font-size:16px}
+  .dcard:nth-child(3n+1){transform:rotate(-1deg)}
+  .dcard:nth-child(3n+2){transform:translateY(16px)}
+  .dcard:nth-child(3n){transform:rotate(1.2deg)}
+  .dcard:hover,.dcard:focus-visible{transform:none}
   #photos{background:var(--litmus);color:#fff}
   #photos h2,#photos .art-intro{color:#fff}
   #photos .progress{border-color:#000}
@@ -292,7 +302,7 @@
     nav ul{display:none}
   }
   @media (max-width:640px){
-    .track .piece,.shot{--ph:min(62vw,300px)}
+    .track .piece,.shot,.dcard{--ph:min(62vw,300px)}
     .track{gap:22px}
     .posts{grid-template-columns:1fr}
     .row{grid-template-columns:1fr;gap:6px}
@@ -314,6 +324,7 @@
         <li><a href="#about">About</a></li>
         <li data-section="cases" hidden><a href="#cases">Work</a></li>
         <li><a href="#build">Builds</a></li>
+        <li data-section="design" hidden><a href="#design">Design</a></li>
         <li data-section="writing" hidden><a href="#writing">Writing</a></li>
         <li><a href="#path">Path</a></li>
         <li data-section="photos" hidden><a href="#photos">Photos</a></li>
@@ -417,6 +428,20 @@
           <span class="soon">Prototype, coming soon</span>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="design" class="hscroll" data-section="design" data-label="Piece" hidden>
+  <div class="pin">
+    <div class="wrap pin-head">
+      <div class="head-row"><h2>Posters, decks and a magazine.</h2></div>
+      <p class="art-intro">Design work from NISER clubs and fests, the <em>Inventa</em> science magazine, and pitch decks from MICA. Select any piece to see it larger.</p>
+    </div>
+    <div class="viewport"><div class="track" id="design-track"></div></div>
+    <div class="wrap pin-foot" aria-hidden="true">
+      <div class="progress"><span class="bar"></span></div>
+      <span class="count"></span>
     </div>
   </div>
 </section>
@@ -623,7 +648,7 @@ document.getElementById('y').textContent = new Date().getFullYear();
       const b = e.target.closest('.piece'); if (b) open(+b.dataset.i);
     });
     document.getElementById('lb-close').onclick = close;
-    const nav = d => lb.dataset.mode === 'photos' && window.__photoNav ? window.__photoNav(d) : open(cur + d);
+    const nav = d => lb.dataset.mode === 'photos' && window.__photoNav ? window.__photoNav(d) : lb.dataset.mode === 'design' && window.__designNav ? window.__designNav(d) : open(cur + d);
     document.getElementById('lb-prev').onclick = () => nav(-1);
     document.getElementById('lb-next').onclick = () => nav(1);
     lb.addEventListener('click', e => { if (e.target === lb) close(); });
@@ -653,6 +678,27 @@ document.getElementById('y').textContent = new Date().getFullYear();
     };
     t.addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) openP(+b.dataset.i); });
     window.__photoNav = d => openP(cur + d);
+    window.__hscrollRefresh && window.__hscrollRefresh();
+  }
+
+  /* ---------- Design ---------- */
+  const dz = cfg.design || {};
+  const dItems = dz.items || [];
+  if (dz.enabled && dItems.length) {
+    show('design');
+    const t = document.getElementById('design-track');
+    t.innerHTML = dItems.map((p, i) => '<button class="dcard" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')) + '</figcaption></button>').join('');
+    t.querySelectorAll('img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
+    const lb = document.getElementById('lightbox');
+    let cur = 0;
+    const openD = i => {
+      cur = (i + dItems.length) % dItems.length; const p = dItems[cur];
+      document.getElementById('lb-media').innerHTML = '<img src="' + esc(p.file) + '" alt="' + esc(p.title) + '">';
+      document.getElementById('lb-cap').innerHTML = '<b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', '));
+      lb.classList.add('open'); lb.dataset.mode = 'design';
+    };
+    t.addEventListener('click', e => { const b = e.target.closest('.dcard'); if (b) openD(+b.dataset.i); });
+    window.__designNav = d => openD(cur + d);
     window.__hscrollRefresh && window.__hscrollRefresh();
   }
 
