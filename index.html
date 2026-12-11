@@ -294,6 +294,30 @@
   .pin-foot .arrow:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
   .pin-foot .arrow:disabled{opacity:.35;cursor:default}
   .pin-foot .view-all{flex:none;padding:11px 20px}
+  .row-block{margin-top:22px}
+  #design .dcard{--ph:clamp(170px,27vh,270px)}
+  .row-label{font-size:20px;display:inline-block;padding:4px 12px;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:var(--r);box-shadow:3px 3px 0 var(--line);margin-bottom:4px}
+  .all-foot{display:flex;justify-content:flex-end;margin-top:18px}
+  /* live-tile mosaic: big, wide and tall tiles packed like a phone home screen */
+  .mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,13vw,170px);gap:14px;margin-top:26px;
+    grid-template-areas:"a a b c d d" "a a e c f g" "h i e j k k"}
+  .tile-live{position:relative;overflow:hidden;padding:0;font:inherit;cursor:zoom-in;background:var(--shot);border:3px solid var(--line);border-radius:var(--r);box-shadow:5px 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
+  .tile-live:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
+  .tile-live .face{position:absolute;inset:0;transform:translateY(100%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .tile-live .face.on{transform:none}
+  .tile-live .face.out{transform:translateY(-100%)}
+  .tile-live img{width:100%;height:100%;object-fit:cover;display:block}
+  .tile-live .tl-cap{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:13px;font-weight:800;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .15s}
+  .tile-live:hover .tl-cap,.tile-live:focus-visible .tl-cap{opacity:1}
+  .tile-live .dots{position:absolute;top:7px;right:7px;display:flex;gap:4px}
+  .tile-live .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);border:1px solid rgba(0,0,0,.4)}
+  .tile-live .dots i.on{background:#fff}
+  @media (max-width:760px){
+    .mosaic{grid-template-columns:repeat(3,1fr);grid-auto-rows:30vw;grid-template-areas:none;grid-auto-flow:dense;gap:10px}
+    .mosaic .tile-live{grid-area:auto!important}
+    .mosaic .big{grid-column:span 2;grid-row:span 2}.mosaic .wide{grid-column:span 2}.mosaic .tall{grid-row:span 2}
+    .tile-live .tl-cap{opacity:1;font-size:11px;padding:16px 7px 6px}
+  }
   .more-card{flex:none;align-self:stretch;min-height:var(--ph,clamp(220px,44vh,440px));width:200px;font:inherit;font-stretch:125%;font-weight:900;font-size:30px;line-height:1;text-align:left;padding:22px;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:var(--r);box-shadow:8px 8px 0 var(--line);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:center}
   .more-card small{font-size:15px;font-weight:700;font-stretch:100%}
   .allview{position:fixed;inset:0;z-index:45;overflow-y:auto;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:0 0 60px}
@@ -496,13 +520,25 @@
       <div class="head-row"><h2>Posters, decks and a magazine.</h2></div>
       <p class="art-intro">Pitch decks from MICA, one or two slides from each, then design work from NISER clubs and fests and the <em>Inventa</em> science magazine. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any piece to see it larger.</span></p>
     </div>
-    <div class="viewport"><div class="track" id="design-track"></div></div>
-    <div class="wrap pin-foot">
-      <button class="arrow" data-dir="-1" aria-label="Scroll back">←</button>
-      <button class="arrow" data-dir="1" aria-label="Scroll forward">→</button>
-      <div class="progress" aria-hidden="true"><span class="bar"></span></div>
-      <button class="btn white view-all">View all</button>
+    <div class="row-block">
+      <div class="wrap"><h3 class="row-label">Pitch decks</h3></div>
+      <div class="viewport"><div class="track" id="design-track"></div></div>
+      <div class="wrap pin-foot">
+        <button class="arrow" data-dir="-1" aria-label="Scroll back">←</button>
+        <button class="arrow" data-dir="1" aria-label="Scroll forward">→</button>
+        <div class="progress" aria-hidden="true"><span class="bar"></span></div>
+      </div>
     </div>
+    <div class="row-block">
+      <div class="wrap"><h3 class="row-label">Posters, print and a magazine</h3></div>
+      <div class="viewport"><div class="track" id="print-track"></div></div>
+      <div class="wrap pin-foot">
+        <button class="arrow" data-dir="-1" aria-label="Scroll back">←</button>
+        <button class="arrow" data-dir="1" aria-label="Scroll forward">→</button>
+        <div class="progress" aria-hidden="true"><span class="bar"></span></div>
+      </div>
+    </div>
+    <div class="wrap all-foot"><button class="btn white view-all">View all</button></div>
   </div>
 </section>
 
@@ -562,13 +598,8 @@
       </div>
       <p class="art-intro">Light, old buildings, streets and far too many cats, mostly shot on a phone. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any frame to see it larger.</span></p>
     </div>
-    <div class="viewport"><div class="track" id="photo-track"></div></div>
-    <div class="wrap pin-foot">
-      <button class="arrow" data-dir="-1" aria-label="Scroll back">←</button>
-      <button class="arrow" data-dir="1" aria-label="Scroll forward">→</button>
-      <div class="progress" aria-hidden="true"><span class="bar"></span></div>
-      <button class="btn white view-all">View all</button>
-    </div>
+    <div class="wrap"><div class="mosaic" id="photo-track"></div></div>
+    <div class="wrap all-foot"><button class="btn white view-all">View all</button></div>
   </div>
 </section>
 
@@ -581,13 +612,8 @@
       </div>
       <p class="art-intro">Digital paintings, ink, watercolour and acrylic. A lot of these began as daily drawing challenges I didn't quite finish on time. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any piece to see it full size.</span></p>
     </div>
-    <div class="viewport"><div class="track" id="gallery"></div></div>
-    <div class="wrap pin-foot">
-      <button class="arrow" data-dir="-1" aria-label="Scroll back">←</button>
-      <button class="arrow" data-dir="1" aria-label="Scroll forward">→</button>
-      <div class="progress" aria-hidden="true"><span class="bar"></span></div>
-      <button class="btn white view-all">View all</button>
-    </div>
+    <div class="wrap"><div class="mosaic" id="gallery"></div></div>
+    <div class="wrap all-foot"><button class="btn white view-all">View all</button></div>
   </div>
 </section>
 
@@ -711,9 +737,7 @@ window.__galleries = {}; window.__CAP = 6;
       : '<div class="ph" style="background:' + esc(p.color || '#444') + ';--ar:' + esc(p.ratio || '4/5') + '"></div>';
     const meta = p => [p.medium, p.year].filter(Boolean).map(esc).join(', ');
     window.__galleries.art = {items: pieces, title: 'Paintings and artwork', thumb: p => media(p), cap: (p, i) => '<b>Fig. ' + (i + 1) + ', ' + esc(p.title) + '</b>' + meta(p), open: i => open(i)};
-    document.getElementById('gallery').innerHTML = pieces.slice(0, window.__CAP).map((p, i) =>
-      '<button class="piece" data-i="' + i + '" aria-label="View ' + esc(p.title) + '">' + media(p) +
-      '<figcaption><span class="fig">Fig. ' + (i + 1) + '</span><b>' + esc(p.title) + '</b>' + meta(p) + '</figcaption></button>').join('');
+    window.__mosaic(document.getElementById('gallery'), pieces, p => p.file, p => p.title, i => open(i));
     document.querySelectorAll('#gallery img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
     window.__hscrollRefresh && window.__hscrollRefresh();
 
@@ -750,7 +774,7 @@ window.__galleries = {}; window.__CAP = 6;
     show('photos');
     const t = document.getElementById('photo-track');
     window.__galleries.photos = {items: shots, title: 'Things I noticed', thumb: p => '<img src="' + esc(p.file) + '" alt="" loading="lazy">', cap: p => '<b>' + esc(p.title) + '</b>' + esc(p.place || ''), open: i => openP(i)};
-    t.innerHTML = shots.slice(0, window.__CAP).map((p, i) => '<button class="shot" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc(p.place || '') + '</figcaption></button>').join('');
+    window.__mosaic(t, shots, p => p.file, p => p.title, i => openP(i));
     t.querySelectorAll('img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
     const lb = document.getElementById('lightbox');
     let cur = 0;
@@ -760,7 +784,7 @@ window.__galleries = {}; window.__CAP = 6;
       document.getElementById('lb-cap').innerHTML = '<b>' + esc(p.title) + '</b>' + esc(p.place || '');
       lb.classList.add('open'); lb.dataset.mode = 'photos';
     };
-    t.addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) openP(+b.dataset.i); });
+
     window.__photoNav = d => openP(cur + d);
     window.__hscrollRefresh && window.__hscrollRefresh();
   }
@@ -772,7 +796,12 @@ window.__galleries = {}; window.__CAP = 6;
     show('design');
     const t = document.getElementById('design-track');
     window.__galleries.design = {items: dItems, title: 'Posters, decks and a magazine', thumb: p => '<img src="' + esc(p.file) + '" alt="" loading="lazy">', cap: p => '<b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')), open: i => openD(i)};
-    t.innerHTML = dItems.slice(0, window.__CAP).map((p, i) => '<button class="dcard" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')) + '</figcaption></button>').join('');
+    const card = (p, i) => '<button class="dcard" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')) + '</figcaption></button>';
+    const t2 = document.getElementById('print-track');
+    t.innerHTML = dItems.map((p, i) => p.kind === 'print' ? '' : card(p, i)).join('');
+    t2.innerHTML = dItems.map((p, i) => p.kind === 'print' ? card(p, i) : '').join('');
+    t2.querySelectorAll('img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
+    t2.addEventListener('click', e => { const b = e.target.closest('.dcard'); if (b) openD(+b.dataset.i); });
     t.querySelectorAll('img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
     const lb = document.getElementById('lightbox');
     let cur = 0;
@@ -956,36 +985,73 @@ window.__galleries = {}; window.__CAP = 6;
   document.getElementById('av-close').onclick = closeAll;
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !av.hidden && !lb.classList.contains('open')) closeAll(); }, true);
 
-  const update = sec => {
-    const vp = sec.querySelector('.viewport'), max = vp.scrollWidth - vp.clientWidth;
+  const blocks = () => [...document.querySelectorAll('.hscroll .viewport')].map(vp => vp.parentElement);
+  const update = blk => {
+    const vp = blk.querySelector('.viewport'), max = vp.scrollWidth - vp.clientWidth;
     const p = max > 0 ? vp.scrollLeft / max : 0;
-    sec.querySelector('.bar').style.width = (max > 0 ? Math.max(8, p * 100) : 100).toFixed(1) + '%';
-    const [back, fwd] = sec.querySelectorAll('.arrow');
-    back.disabled = vp.scrollLeft < 4; fwd.disabled = vp.scrollLeft > max - 4;
+    const bar = blk.querySelector('.bar'); if (bar) bar.style.width = (max > 0 ? Math.max(8, p * 100) : 100).toFixed(1) + '%';
+    const [back, fwd] = blk.querySelectorAll('.arrow');
+    if (back) { back.disabled = vp.scrollLeft < 4; fwd.disabled = vp.scrollLeft > max - 4; }
   };
-  const build = () => secs.forEach(sec => {
-    if (sec.hidden) return;
-    const id = sec.id, g = window.__galleries[id], track = sec.querySelector('.track');
-    if (!g) return;
-    const more = g.items.length > window.__CAP;
-    const btn = sec.querySelector('.view-all');
-    btn.hidden = !more; btn.textContent = 'View all ' + g.items.length;
-    if (more && !track.querySelector('.more-card')) {
-      track.insertAdjacentHTML('beforeend', '<button class="more-card"><span>' + (g.items.length - window.__CAP) + ' more</span><small>See all ' + g.items.length + ' in a grid →</small></button>');
-    }
-    update(sec);
+  const build = () => {
+    secs.forEach(sec => {
+      const g = window.__galleries[sec.id], btn = sec.querySelector('.view-all');
+      if (g && btn) btn.textContent = 'View all ' + g.items.length;
+    });
+    blocks().forEach(update);
+  };
+  blocks().forEach(blk => {
+    const vp = blk.querySelector('.viewport');
+    blk.querySelectorAll('.arrow').forEach(a => a.onclick = () => vp.scrollBy({left: +a.dataset.dir * vp.clientWidth * 0.75, behavior: 'smooth'}));
+    vp.addEventListener('scroll', () => update(blk), {passive: true});
   });
-  secs.forEach(sec => {
-    const vp = sec.querySelector('.viewport');
-    sec.querySelectorAll('.arrow').forEach(a => a.onclick = () => vp.scrollBy({left: +a.dataset.dir * vp.clientWidth * 0.75, behavior: 'smooth'}));
-    sec.querySelector('.view-all').onclick = () => openAll(sec.id);
-    sec.querySelector('.track').addEventListener('click', e => { if (e.target.closest('.more-card')) openAll(sec.id); });
-    vp.addEventListener('scroll', () => update(sec), {passive: true});
-  });
-  addEventListener('resize', () => secs.forEach(s => !s.hidden && update(s)));
+  secs.forEach(sec => { const btn = sec.querySelector('.view-all'); if (btn) btn.onclick = () => openAll(sec.id); });
+  addEventListener('resize', () => blocks().forEach(update));
   window.__hscrollRefresh = build;
   build();
 })();
+
+/* ---------- Live tiles: each tile holds a few pieces and slides to the next now and then ---------- */
+window.__mosaic = function (el, items, src, title, open) {
+  const AREAS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'];
+  const SIZE = {a: 'big', c: 'tall', e: 'tall', d: 'wide', k: 'wide'};
+  const n = Math.min(AREAS.length, items.length);
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  /* deal pieces round-robin so every piece lives on some tile */
+  const stacks = AREAS.slice(0, n).map(() => []);
+  items.forEach((p, i) => stacks[i % n].push(i));
+  el.innerHTML = stacks.map((st, t) => '<button class="tile-live ' + (SIZE[AREAS[t]] || '') + '" style="grid-area:' + AREAS[t] + '" data-t="' + t + '">' +
+    st.map((i, k) => '<span class="face' + (k ? '' : ' on') + '"><img src="' + esc(src(items[i])) + '" alt="" loading="lazy"></span>').join('') +
+    '<span class="tl-cap"></span>' + (st.length > 1 ? '<span class="dots">' + st.map((_, k) => '<i' + (k ? '' : ' class="on"') + '></i>').join('') + '</span>' : '') + '</button>').join('');
+  const cur = stacks.map(() => 0);
+  const tiles = [...el.children];
+  const label = t => { const i = stacks[t][cur[t]]; tiles[t].querySelector('.tl-cap').textContent = title(items[i]); tiles[t].setAttribute('aria-label', 'View ' + title(items[i])); };
+  tiles.forEach((_, t) => label(t));
+  el.onclick = e => { const b = e.target.closest('.tile-live'); if (b) open(stacks[+b.dataset.t][cur[+b.dataset.t]]); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const flip = t => {
+    const st = stacks[t]; if (st.length < 2) return;
+    const faces = tiles[t].querySelectorAll('.face'), dots = tiles[t].querySelectorAll('.dots i');
+    const from = cur[t], to = (from + 1) % st.length;
+    faces[to].style.transition = 'none'; faces[to].classList.remove('out'); faces[to].offsetWidth; faces[to].style.transition = '';
+    faces[from].classList.replace('on', 'out'); faces[to].classList.add('on');
+    dots[from].classList.remove('on'); dots[to].classList.add('on');
+    cur[t] = to; label(t);
+    setTimeout(() => faces[from].classList.remove('out'), 900);
+  };
+  /* one tile at a time, at a relaxed, uneven pace, only while the mosaic is on screen */
+  let visible = false, last = -1;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(el);
+  const tick = () => {
+    if (visible && !document.hidden && !el.matches(':hover')) {
+      const live = stacks.map((s, t) => s.length > 1 ? t : -1).filter(t => t >= 0 && t !== last);
+      if (live.length) { last = live[Math.floor(Math.random() * live.length)]; flip(last); }
+    }
+    setTimeout(tick, 1400 + Math.random() * 1600);
+  };
+  setTimeout(tick, 1200);
+};
+
 
 /* ---------- Light randomisation: the page shouldn't read the same twice ---------- */
 (function () {

@@ -267,145 +267,169 @@
         "file": "design/earthful-cover.jpg",
         "title": "Earthful: brand marketing budget",
         "note": "My solo MICA pitch for a 2027 New Year campaign",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/mubi-cover.jpg",
         "title": "MUBI: growing a niche streamer",
         "note": "My solo brand audit and funnel study. MICA",
-        "year": "2024"
+        "year": "2024",
+        "kind": "deck"
       },
       {
         "file": "design/hul-codemap.jpg",
         "title": "HUL: packaging codemap",
         "note": "The 2x2 that found the empty quadrant in men’s grooming packs",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/gali-labs.jpg",
         "title": "Gali Labs media strategy",
         "note": "\"Canvas for our culture\", a plan for an Indian sneaker brand. MICA",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/netflix-guesstimate.jpg",
         "title": "Netflix, the guesstimate",
         "note": "Working out year-one revenue by hand (about ₹900 Cr)",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/mubi-funnel.jpg",
         "title": "MUBI, the funnel",
         "note": "Survey results: why people don’t subscribe",
-        "year": "2024"
+        "year": "2024",
+        "kind": "deck"
       },
       {
         "file": "design/hul-semiotics.jpg",
         "title": "HUL: semiotics, step by step",
         "note": "How we decoded men’s grooming packs. MICA team project",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/rr-kabel.jpg",
         "title": "RR Kabel: beat the heat",
         "note": "My solo plan to turn online interest into store visits. MICA",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/earthful-insight.jpg",
         "title": "Earthful, the insight",
         "note": "Why people in India give up on plant protein",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/hul-ethnography.jpg",
         "title": "HUL: salon ethnography",
         "note": "Fieldwork in men’s salons, read as \"social laboratories\"",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/uoorja.jpg",
         "title": "Uoorja: pilot plan",
         "note": "Turning crop stubble into bio-CNG. MICA entrepreneurship team project",
-        "year": "2025"
+        "year": "2025",
+        "kind": "deck"
       },
       {
         "file": "design/vayu1.jpg",
         "title": "VAYU: Thermal Wellness",
         "note": "Pitch deck for climate-adaptive shapewear, MICA",
-        "year": "2026"
+        "year": "2026",
+        "kind": "deck"
       },
       {
         "file": "design/mi-cutting.jpg",
         "title": "Mi Cutting",
         "note": "A tea-stall business pitch for Mumbai. MICA",
-        "year": "2024"
+        "year": "2024",
+        "kind": "deck"
       },
       {
         "file": "design/inventa1.jpg",
         "title": "Inventa, issue cover",
         "note": "Science magazine across 10 national institutes",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/inventa2.jpg",
         "title": "Inventa, section opener",
         "note": "The scientific community",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/placement.jpg",
         "title": "NISER placement brochure",
         "note": "The cover recruiters saw in 2022",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/sbs.jpg",
         "title": "SBS Meet 2022",
         "note": "Event poster, School of Biological Sciences",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/umang.jpg",
         "title": "Umang 2022",
         "note": "Main poster for the NISER cultural fest",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/prom.jpg",
         "title": "City of Lights",
         "note": "Prom night poster, Umang 3.0",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/cymatics.jpg",
         "title": "Cymatics",
         "note": "Music competition poster, Drama and Music Club",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/dj.jpg",
         "title": "DJ Night",
         "note": "Event poster, Umang 2022",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/adios.jpg",
         "title": "Adios, Batch ’17",
         "note": "Farewell invitation",
-        "year": "2022"
+        "year": "2022",
+        "kind": "print"
       },
       {
         "file": "design/blnc.jpg",
         "title": "Blanc Kanvass mark",
         "note": "The logo I made for my own brand",
-        "year": "2026"
+        "year": "2026",
+        "kind": "print"
       },
       {
         "file": "design/fortune-card.jpg",
         "title": "Ignore previous fortune.",
         "note": "Quote card",
-        "year": "2026"
+        "year": "2026",
+        "kind": "print"
       }
     ]
   },
