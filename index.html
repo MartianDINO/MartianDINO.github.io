@@ -8,12 +8,28 @@
 <meta property="og:title" content="Arnab Pal — Marketing, PR & things I build">
 <meta property="og:description" content="Scientist turned storyteller. Strategic communications, PR and the apps I build on the side.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://martiandino.github.io/">
+<meta property="og:image" content="https://martiandino.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arnab Pal: scientist turned storyteller">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arnab Pal — Marketing, PR & things I build">
+<meta name="twitter:description" content="Scientist turned storyteller. Strategic communications, PR and the apps I build on the side.">
+<meta name="twitter:image" content="https://martiandino.github.io/og.png">
+<meta name="theme-color" content="#FFF4E0">
+<script>
+  /* apply saved or system theme before first paint */
+  (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
+   if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+   document.documentElement.dataset.theme=t;})();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
 <style>
   :root{
     --cream:#FFF4E0; --ink:#15120F; --coral:#FF5A36; --cobalt:#2D4BFF;
-    --sun:#FFD23F; --mint:#1FB57A; --pink:#FF8FC7; --line:3px solid var(--ink);
+    --sun:#FFD23F; --mint:#1FB57A; --pink:#FF8FC7; --paper:#fff; --line:3px solid var(--ink);
     --display:"Bricolage Grotesque Variable","Arial Black",system-ui,sans-serif;
     --body:"Inter Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
   }
@@ -42,7 +58,7 @@
   .lede{font-size:20px;max-width:34ch}
   .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
   .btn{font-family:var(--display);font-weight:700;font-size:17px;text-decoration:none;padding:14px 24px;border:var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;background:var(--cobalt);color:#fff}
-  .btn.alt{background:#fff;color:var(--ink)}
+  .btn.alt{background:var(--paper);color:var(--ink)}
   .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
 
   .stack{position:relative;height:420px}
@@ -71,7 +87,7 @@
   .about .big{font-family:var(--display);font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
 
   .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-  .skill{border:var(--line);border-radius:20px;padding:26px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+  .skill{border:var(--line);border-radius:20px;padding:26px;background:var(--paper);box-shadow:6px 6px 0 var(--ink)}
   .skill .ic{width:52px;height:52px;border:var(--line);border-radius:14px;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
   .skill h3{font-family:var(--display);font-size:22px;line-height:1.15;margin-bottom:8px}
   .skill p{font-size:15px}
@@ -86,13 +102,13 @@
   .proj h3{font-family:var(--display);font-size:26px;letter-spacing:-.02em;margin-bottom:8px}
   .proj p{font-size:15px;flex:1}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
-  .chip{font-size:12px;font-weight:700;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff}
+  .chip{font-size:12px;font-weight:700;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
   .proj a.link{font-weight:700;text-decoration:none;border-bottom:3px solid var(--coral);align-self:flex-start}
   .proj .soon{font-weight:700;font-size:14px;opacity:.6}
 
   /* timeline */
   .tl{display:grid;gap:18px}
-  .row{display:grid;grid-template-columns:170px 1fr;gap:28px;border:var(--line);border-radius:20px;padding:24px 28px;background:#fff}
+  .row{display:grid;grid-template-columns:170px 1fr;gap:28px;border:var(--line);border-radius:20px;padding:24px 28px;background:var(--paper)}
   .row .when{font-family:var(--display);font-weight:700;font-size:18px}
   .row h3{font-family:var(--display);font-size:24px;letter-spacing:-.01em;line-height:1.2}
   .row .where{font-weight:600;color:var(--cobalt);margin:2px 0 8px}
@@ -107,7 +123,7 @@
   /* off hours */
   #offhours{background:var(--sun)}
   .off{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
-  .tile{border:var(--line);border-radius:22px;padding:28px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+  .tile{border:var(--line);border-radius:22px;padding:28px;background:var(--paper);box-shadow:6px 6px 0 var(--ink)}
   .tile.feature{background:var(--ink);color:var(--cream)}
   .tile.feature .kicker{color:var(--sun)}
   .tile h3{font-family:var(--display);font-size:28px;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.1}
@@ -119,7 +135,7 @@
   #contact h2{font-size:clamp(44px,8vw,96px);margin-bottom:20px}
   #contact p{font-size:20px;max-width:40ch;margin:0 auto 36px}
   .links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
-  .links a{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;padding:14px 22px;border:var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+  .links a{background:var(--paper);color:var(--ink);text-decoration:none;font-weight:700;padding:14px 22px;border:var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
   .links a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
   footer{background:var(--ink);color:var(--cream);text-align:center;padding:22px;font-size:14px}
 
@@ -130,7 +146,7 @@
 
   /* writing */
   .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-  .post{display:flex;flex-direction:column;background:#fff;border:var(--line);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:6px 6px 0 var(--coral);transition:transform .12s,box-shadow .12s}
+  .post{display:flex;flex-direction:column;background:var(--paper);border:var(--line);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:6px 6px 0 var(--coral);transition:transform .12s,box-shadow .12s}
   .post:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--coral)}
   .post .thumb{aspect-ratio:16/8;background:var(--pink) center/cover no-repeat;border-bottom:var(--line)}
   .post .pb{padding:24px;display:flex;flex-direction:column;flex:1}
@@ -160,6 +176,57 @@
   .lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%}.lb-next{right:20px;top:50%}
 
   .preview-badge{position:fixed;bottom:18px;left:18px;z-index:40;background:var(--sun);border:var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+
+  /* ---------- dark mode ---------- */
+  [data-theme="dark"]{--cream:#15120F;--ink:#FFF4E0;--paper:#221E1A;color-scheme:dark}
+  [data-theme="dark"] .c3,[data-theme="dark"] #offhours,[data-theme="dark"] .awards span,
+  [data-theme="dark"] .lb-btn,[data-theme="dark"] .preview-badge,[data-theme="dark"] nav ul a:hover,
+  [data-theme="dark"] .open-to{color:#15120F}
+  [data-theme="dark"] #offhours .tile{color:var(--ink)}
+  [data-theme="dark"] #offhours .tile.feature{background:#000;color:#FFF4E0}
+  [data-theme="dark"] #art,[data-theme="dark"] .marquee,[data-theme="dark"] footer{background:#000;color:#FFF4E0}
+  [data-theme="dark"] .piece figcaption{background:#000}
+  [data-theme="dark"] .proj{background:var(--paper)}
+  [data-theme="dark"] .row .where,[data-theme="dark"] .metric b,[data-theme="dark"] .post time{color:#9DAEFF}
+  .theme-btn{width:40px;height:40px;border:var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);margin-left:12px}
+  nav .right{display:flex;align-items:center}
+
+  /* ---------- open to ---------- */
+  .open-to{display:inline-flex;align-items:center;gap:10px;margin:0 0 0 10px;padding:6px 14px;background:var(--sun);border:var(--line);border-radius:999px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink);vertical-align:top}
+  .open-to::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--mint);border:2px solid #15120F;animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{transform:scale(1.35)}}
+  @media (prefers-reduced-motion:reduce){.open-to::before{animation:none}}
+
+  /* ---------- case studies ---------- */
+  .cases{display:grid;gap:22px}
+  .case{border:var(--line);border-radius:22px;background:var(--paper);box-shadow:7px 7px 0 var(--ink);overflow:hidden}
+  .case summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:26px 30px}
+  .case summary::-webkit-details-marker{display:none}
+  .case .ctag{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--coral)}
+  .case h3{font-family:var(--display);font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.02em;margin-top:4px}
+  .case .hook{font-size:15px;margin-top:6px;opacity:.85}
+  .case .plus{width:44px;height:44px;border:var(--line);border-radius:12px;display:grid;place-items:center;font-size:24px;font-weight:800;background:var(--sun);color:#15120F;transition:transform .2s}
+  .case[open] .plus{transform:rotate(45deg)}
+  .case .cbody{border-top:var(--line);padding:28px 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .case .cbody h4{font-family:var(--display);font-size:18px;margin-bottom:6px}
+  .case .cbody h4 span{display:inline-block;width:26px;height:26px;border-radius:8px;border:2px solid var(--ink);text-align:center;line-height:22px;margin-right:8px;font-size:14px;color:#15120F}
+  .case .cbody p{font-size:15px}
+  .metrics{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px}
+  .metric{border:var(--line);border-radius:16px;padding:14px 20px;background:var(--cream)}
+  .metric b{font-family:var(--display);font-size:30px;display:block;line-height:1;color:var(--cobalt)}
+  .metric small{font-size:13px;font-weight:600}
+  @media (max-width:760px){.case .cbody{grid-template-columns:1fr}}
+
+  /* ---------- contact form ---------- */
+  .cform{max-width:620px;margin:44px auto 0;text-align:left;background:var(--paper);color:var(--ink);border:var(--line);border-radius:22px;padding:28px;box-shadow:7px 7px 0 var(--ink);display:grid;gap:14px}
+  .cform h3{font-family:var(--display);font-size:24px}
+  .cform label{font-weight:700;font-size:14px;display:grid;gap:6px}
+  .cform input,.cform textarea{font:inherit;font-size:16px;padding:12px 14px;border:var(--line);border-radius:12px;background:var(--cream);color:var(--ink)}
+  .cform textarea{min-height:130px;resize:vertical}
+  .cform input:focus,.cform textarea:focus{outline:3px solid var(--cobalt);outline-offset:2px}
+  .cform .hp{position:absolute;left:-9999px}
+  .cform button{justify-self:start;cursor:pointer}
+  .cform .status{font-weight:700;font-size:15px}
   @media (max-width:760px){.posts{grid-template-columns:1fr}.lb-prev,.lb-next{top:auto;bottom:20px}}
 
   @media (max-width:960px){
@@ -181,26 +248,31 @@
 <nav>
   <div class="wrap">
     <a class="logo" href="#">arnab<span>.</span>pal</a>
+    <div class="right">
     <ul>
       <li><a href="#about">About</a></li>
+      <li data-section="cases" hidden><a href="#cases">Work</a></li>
       <li><a href="#build">Things I build</a></li>
       <li data-section="writing" hidden><a href="#writing">Writing</a></li>
       <li><a href="#path">Path</a></li>
       <li data-section="art" hidden><a href="#art">Art</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <button class="theme-btn" id="theme-btn" aria-label="Switch to dark mode" title="Switch theme">☾</button>
+    </div>
   </div>
 </nav>
 
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="tag">Marketing · PR · Strategic comms</span>
+      <span class="tag">Marketing · PR · Strategic comms</span><span class="open-to" data-section="openTo" id="open-to" hidden></span>
       <h1>Scientist turned <span class="hl">story<span class="c">teller</span></span>.</h1>
       <p class="lede">I'm Arnab. I trained in life sciences, then moved into communications. Now I make complicated, science-heavy ideas clear and credible. I also build small tools on the side.</p>
       <div class="cta">
         <a class="btn" href="#build">See what I've built →</a>
         <a class="btn alt" href="#contact">Say hello</a>
+        <a class="btn alt" data-section="cv" data-cv href="cv.pdf" download hidden>↓ Download CV</a>
       </div>
     </div>
     <div class="stack" aria-hidden="true">
@@ -240,6 +312,14 @@
       <div class="skill"><div class="ic" style="background:var(--mint)">🎨</div><h3>Brand & creative</h3><p>Brand systems, copy and visual direction. I lead the work hands-on in Photoshop and Illustrator.</p></div>
       <div class="skill"><div class="ic" style="background:var(--pink)">⚙️</div><h3>AI & automation</h3><p>Programmatic asset pipelines, AI-assisted research, and small apps I build myself.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="cases" data-section="cases" hidden>
+  <div class="wrap">
+    <span class="kicker">Selected work</span>
+    <h2>Case studies.</h2>
+    <div class="cases" id="case-list"></div>
   </div>
 </section>
 
@@ -361,7 +441,17 @@
       <a href="https://www.linkedin.com/in/arnab-pa1" target="_blank" rel="noopener">in LinkedIn</a>
       <a href="https://github.com/MartianDINO" target="_blank" rel="noopener">⌘ GitHub</a>
       <a href="https://www.instagram.com/arnab.pa1/" target="_blank" rel="noopener">◎ Instagram</a>
+      <a data-section="cv" data-cv href="cv.pdf" download hidden>↓ CV (PDF)</a>
     </div>
+    <form class="cform" id="cform" data-section="form" hidden>
+      <h3>Or drop me a message</h3>
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" required></textarea></label>
+      <input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send →</button>
+      <p class="status" id="cform-status" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -456,6 +546,89 @@ document.getElementById('y').textContent = new Date().getFullYear();
       if (e.key === 'ArrowRight') open(cur + 1);
     });
   }
+
+  /* ---------- Open to ---------- */
+  const openTo = cfg.openTo || {};
+  if ((openTo.enabled && openTo.text) || preview) {
+    document.getElementById('open-to').textContent = openTo.text || 'Open to brand & comms roles in Bengaluru';
+    show('openTo');
+  }
+
+  /* ---------- CV ---------- */
+  const cv = cfg.cv || {};
+  if (cv.enabled || preview) {
+    document.querySelectorAll('[data-cv]').forEach(a => a.setAttribute('href', cv.file || 'cv.pdf'));
+    show('cv');
+  }
+
+  /* ---------- Case studies ---------- */
+  const cs = cfg.caseStudies || {};
+  let cases = cs.items || [];
+  if (!cases.length && preview) {
+    cases = [
+      {tag: 'Sample · Product launch', title: 'Launching a new diagnostic test to a sceptical audience', hook: 'Placeholder case study. Replace it with your own in config.json.',
+       challenge: 'What was the problem, who was it for, and what made it hard?', approach: 'What you did: the insight, the plan, the channels, the creative.', result: 'What changed because of it, in numbers where you can.',
+       metrics: [{value: '3×', label: 'sample metric'}, {value: '40+', label: 'sample metric'}]},
+      {tag: 'Sample · Competitive intelligence', title: 'Mapping a crowded category before a clinic launch', hook: 'A second placeholder, to show how the list stacks.',
+       challenge: 'The challenge.', approach: 'The approach.', result: 'The result.', metrics: []}
+    ];
+  }
+  if ((cs.enabled || preview) && cases.length) {
+    show('cases');
+    const step = (n, c, h, t) => t ? '<div><h4><span style="background:' + c + '">' + n + '</span>' + h + '</h4><p>' + esc(t) + '</p></div>' : '';
+    document.getElementById('case-list').innerHTML = cases.map((c, i) =>
+      '<details class="case"' + (i === 0 ? ' open' : '') + '><summary><div>' +
+      (c.tag ? '<span class="ctag">' + esc(c.tag) + '</span>' : '') +
+      '<h3>' + esc(c.title) + '</h3>' + (c.hook ? '<p class="hook">' + esc(c.hook) + '</p>' : '') +
+      '</div><span class="plus" aria-hidden="true">+</span></summary><div class="cbody">' +
+      step(1, 'var(--coral)', 'Challenge', c.challenge) + step(2, 'var(--sun)', 'Approach', c.approach) + step(3, 'var(--mint)', 'Result', c.result) +
+      ((c.metrics || []).length ? '<div class="metrics">' + c.metrics.map(m => '<div class="metric"><b>' + esc(m.value) + '</b><small>' + esc(m.label) + '</small></div>').join('') + '</div>' : '') +
+      '</div></details>').join('');
+  }
+
+  /* ---------- Contact form (Formspree) ---------- */
+  const cf = cfg.contactForm || {};
+  if ((cf.enabled && cf.formspreeId) || preview) {
+    show('form');
+    const form = document.getElementById('cform'), status = document.getElementById('cform-status');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!cf.formspreeId) { status.textContent = 'Preview only: add your Formspree ID in config.json to receive messages.'; return; }
+      status.textContent = 'Sending…';
+      try {
+        const r = await fetch('https://formspree.io/f/' + encodeURIComponent(cf.formspreeId), {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}});
+        if (!r.ok) throw new Error();
+        form.reset(); status.textContent = 'Thanks! Your message is on its way.';
+      } catch (err) { status.textContent = 'That didn\'t send. Please email me instead.'; }
+    });
+  }
+
+  /* ---------- Analytics (GoatCounter) ---------- */
+  const code = ((cfg.analytics || {}).goatcounterCode || '').trim();
+  if (code && !preview && /^[a-z0-9-]+$/i.test(code)) {
+    const sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter = 'https://' + code + '.goatcounter.com/count';
+    document.body.appendChild(sc);
+  }
+})();
+
+/* ---------- Theme toggle ---------- */
+(function () {
+  const btn = document.getElementById('theme-btn'), root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const paint = () => {
+    const dark = root.dataset.theme === 'dark';
+    btn.textContent = dark ? '☀' : '☾';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    meta.content = dark ? '#15120F' : '#FFF4E0';
+  };
+  btn.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    paint();
+  });
+  paint();
 })();
 </script>
 </body>

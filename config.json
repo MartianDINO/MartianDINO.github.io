@@ -1,4 +1,16 @@
 {
+  "openTo": {
+    "enabled": false,
+    "text": "Open to brand & comms roles"
+  },
+  "cv": {
+    "enabled": false,
+    "file": "cv.pdf"
+  },
+  "caseStudies": {
+    "enabled": false,
+    "items": []
+  },
   "writing": {
     "enabled": false,
     "substackUrl": "",
@@ -7,5 +19,12 @@
   "art": {
     "enabled": false,
     "pieces": []
+  },
+  "contactForm": {
+    "enabled": false,
+    "formspreeId": ""
+  },
+  "analytics": {
+    "goatcounterCode": ""
   }
 }
