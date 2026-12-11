@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arnab Pal — Marketing, PR & things I build</title>
+<meta name="description" content="Arnab Pal: marketing and PR professional with a life-sciences background. MICA PGDM, NISER M.Sc. I tell science-heavy stories well, and I build small tools on the side.">
+<meta property="og:title" content="Arnab Pal — Marketing, PR & things I build">
+<meta property="og:description" content="Scientist turned storyteller. Strategic communications, PR and the apps I build on the side.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter/index.css">
+<style>
+  :root{
+    --cream:#FFF4E0; --ink:#15120F; --coral:#FF5A36; --cobalt:#2D4BFF;
+    --sun:#FFD23F; --mint:#1FB57A; --pink:#FF8FC7; --line:3px solid var(--ink);
+    --display:"Bricolage Grotesque Variable","Arial Black",system-ui,sans-serif;
+    --body:"Inter Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:var(--cream);border-bottom:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--display);font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.02em}
+  .logo span{color:var(--coral)}
+  nav ul{display:flex;gap:6px;list-style:none}
+  nav ul a{display:block;padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:2px solid transparent}
+  nav ul a:hover{border-color:var(--ink);background:var(--sun)}
+
+  /* hero */
+  .hero{padding:72px 0 64px;border-bottom:var(--line);overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:center}
+  .tag{display:inline-block;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;background:var(--mint);color:#fff;padding:6px 14px;border:var(--line);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(48px,8vw,104px);line-height:.92;letter-spacing:-.04em;margin:22px 0 24px}
+  h1 .hl{background:var(--sun);padding:0 .12em;border:var(--line);display:inline-block;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--ink)}
+  h1 .c{color:var(--coral)}
+  .lede{font-size:20px;max-width:34ch}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+  .btn{font-family:var(--display);font-weight:700;font-size:17px;text-decoration:none;padding:14px 24px;border:var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;background:var(--cobalt);color:#fff}
+  .btn.alt{background:#fff;color:var(--ink)}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+
+  .stack{position:relative;height:420px}
+  .card{position:absolute;border:var(--line);border-radius:22px;padding:22px 24px;box-shadow:7px 7px 0 var(--ink);font-family:var(--display)}
+  .card b{display:block;font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em}
+  .card small{font-family:var(--body);font-size:14px;font-weight:600;display:block;margin-top:6px}
+  .c1{background:var(--coral);color:#fff;top:0;left:6%;transform:rotate(-5deg);width:62%}
+  .c2{background:var(--cobalt);color:#fff;top:128px;right:0;transform:rotate(4deg);width:60%}
+  .c3{background:var(--sun);bottom:8px;left:0;transform:rotate(-2deg);width:66%}
+
+  /* marquee */
+  .marquee{background:var(--ink);color:var(--cream);overflow:hidden;border-bottom:var(--line);white-space:nowrap}
+  .marquee div{display:inline-block;padding:16px 0;font-family:var(--display);font-weight:700;font-size:22px;animation:roll 38s linear infinite}
+  .marquee span{margin:0 22px}
+  .marquee i{font-style:normal;color:var(--sun)}
+  @keyframes roll{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
+
+  /* sections */
+  section{padding:88px 0;border-bottom:var(--line)}
+  .kicker{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--coral)}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-.03em;margin:10px 0 36px}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .about p+p{margin-top:16px}
+  .about .big{font-family:var(--display);font-size:28px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .skill{border:var(--line);border-radius:20px;padding:26px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+  .skill .ic{width:52px;height:52px;border:var(--line);border-radius:14px;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+  .skill h3{font-family:var(--display);font-size:22px;line-height:1.15;margin-bottom:8px}
+  .skill p{font-size:15px}
+
+  /* projects */
+  #build{background:var(--cobalt);color:#fff}
+  #build .kicker{color:var(--sun)}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .proj{background:var(--cream);color:var(--ink);border:var(--line);border-radius:22px;overflow:hidden;box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column}
+  .proj .top{height:150px;border-bottom:var(--line);display:grid;place-items:center;font-size:64px}
+  .proj .body{padding:24px;flex:1;display:flex;flex-direction:column}
+  .proj h3{font-family:var(--display);font-size:26px;letter-spacing:-.02em;margin-bottom:8px}
+  .proj p{font-size:15px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+  .chip{font-size:12px;font-weight:700;padding:4px 10px;border:2px solid var(--ink);border-radius:999px;background:#fff}
+  .proj a.link{font-weight:700;text-decoration:none;border-bottom:3px solid var(--coral);align-self:flex-start}
+  .proj .soon{font-weight:700;font-size:14px;opacity:.6}
+
+  /* timeline */
+  .tl{display:grid;gap:18px}
+  .row{display:grid;grid-template-columns:170px 1fr;gap:28px;border:var(--line);border-radius:20px;padding:24px 28px;background:#fff}
+  .row .when{font-family:var(--display);font-weight:700;font-size:18px}
+  .row h3{font-family:var(--display);font-size:24px;letter-spacing:-.01em;line-height:1.2}
+  .row .where{font-weight:600;color:var(--cobalt);margin:2px 0 8px}
+  .row p{font-size:15px}
+  .row:nth-child(4n+1){box-shadow:6px 6px 0 var(--coral)}
+  .row:nth-child(4n+2){box-shadow:6px 6px 0 var(--cobalt)}
+  .row:nth-child(4n+3){box-shadow:6px 6px 0 var(--mint)}
+  .row:nth-child(4n+4){box-shadow:6px 6px 0 var(--sun)}
+  .awards{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .awards span{font-weight:700;font-size:14px;padding:8px 16px;border:var(--line);border-radius:999px;background:var(--pink)}
+
+  /* off hours */
+  #offhours{background:var(--sun)}
+  .off{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+  .tile{border:var(--line);border-radius:22px;padding:28px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+  .tile.feature{background:var(--ink);color:var(--cream)}
+  .tile.feature .kicker{color:var(--sun)}
+  .tile h3{font-family:var(--display);font-size:28px;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.1}
+  .tile p{font-size:15px}
+  .tile a{font-weight:700}
+
+  /* contact */
+  #contact{background:var(--coral);color:#fff;text-align:center;border-bottom:none}
+  #contact h2{font-size:clamp(44px,8vw,96px);margin-bottom:20px}
+  #contact p{font-size:20px;max-width:40ch;margin:0 auto 36px}
+  .links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+  .links a{background:#fff;color:var(--ink);text-decoration:none;font-weight:700;padding:14px 22px;border:var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+  .links a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  footer{background:var(--ink);color:var(--cream);text-align:center;padding:22px;font-size:14px}
+
+  @media (max-width:960px){
+    .hero .wrap,.about{grid-template-columns:1fr}
+    .stack{height:380px;max-width:480px}
+    .skills{grid-template-columns:1fr 1fr}
+    .projects,.off{grid-template-columns:1fr}
+    nav ul{display:none}
+  }
+  @media (max-width:560px){
+    .skills{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr;gap:6px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#">arnab<span>.</span>pal</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#build">Things I build</a></li>
+      <li><a href="#path">Path</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Marketing · PR · Strategic comms</span>
+      <h1>Scientist turned <span class="hl">story<span class="c">teller</span></span>.</h1>
+      <p class="lede">I'm Arnab. I trained in life sciences, then moved into communications. Now I make complicated, science-heavy ideas clear and credible. I also build small tools on the side.</p>
+      <div class="cta">
+        <a class="btn" href="#build">See what I've built →</a>
+        <a class="btn alt" href="#contact">Say hello</a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="card c1"><b>MICA</b><small>PGDM, Ahmedabad · 2024–26</small></div>
+      <div class="card c2"><b>NISER</b><small>Integrated M.Sc., Life Sciences · 8.85 CGPA</small></div>
+      <div class="card c3"><b>KVPY</b><small>Fellow, DST · INSPIRE Scholar</small></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div>
+    <span>Public relations</span><i>✦</i><span>Brand compliance</span><i>✦</i><span>Competitive intelligence</span><i>✦</i><span>Campaign strategy</span><i>✦</i><span>Science communication</span><i>✦</i><span>Android apps</span><i>✦</i><span>Research design</span><i>✦</i>
+    <span>Public relations</span><i>✦</i><span>Brand compliance</span><i>✦</i><span>Competitive intelligence</span><i>✦</i><span>Campaign strategy</span><i>✦</i><span>Science communication</span><i>✦</i><span>Android apps</span><i>✦</i><span>Research design</span><i>✦</i>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <span class="kicker">About</span>
+    <h2>Lab bench → boardroom.</h2>
+    <div class="about">
+      <p class="big">I spent five years in the lab at NISER, then did my PGDM at MICA. Now I work where science, health and storytelling meet.</p>
+      <div>
+        <p>I'm an Associate Manager – Marketing in Bengaluru. I run PR across several business lines, mostly on my own. That covers content, competitive intelligence, brand compliance and strategic communications.</p>
+        <p>My science background lets me read the research, check the claims and turn quantitative or policy-heavy material into stories people want to read. I'm comfortable with numbers, and I like a good spreadsheet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" style="padding-top:0;border-top:none">
+  <div class="wrap">
+    <div class="skills">
+      <div class="skill"><div class="ic" style="background:var(--coral)">📣</div><h3>PR & media</h3><p>Press launches, pitching, speeches for leaders, and coverage measurement that stands up to scrutiny.</p></div>
+      <div class="skill"><div class="ic" style="background:var(--sun)">🎯</div><h3>Strategy & positioning</h3><p>Competitor audits, mystery shopping, positioning against category leaders, and plans for launching new verticals.</p></div>
+      <div class="skill"><div class="ic" style="background:var(--mint)">🎨</div><h3>Brand & creative</h3><p>Brand systems, copy and visual direction. I lead the work hands-on in Photoshop and Illustrator.</p></div>
+      <div class="skill"><div class="ic" style="background:var(--pink)">⚙️</div><h3>AI & automation</h3><p>Programmatic asset pipelines, AI-assisted research, and small apps I build myself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <span class="kicker">Things I build</span>
+    <h2>After hours, I ship.</h2>
+    <div class="projects">
+      <article class="proj">
+        <div class="top" style="background:var(--sun)">🎙️</div>
+        <div class="body">
+          <h3>Transcriber</h3>
+          <p>An Android app that transcribes live speech. You can also share audio files to it from any other app and get a transcript back.</p>
+          <div class="chips"><span class="chip">Android</span><span class="chip">Speech-to-text</span><span class="chip">Open source</span></div>
+          <a class="link" href="https://github.com/MartianDINO/Transcriber-mobile" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="top" style="background:var(--coral)">📷</div>
+        <div class="body">
+          <h3>FilmCam</h3>
+          <p>A bare-bones Android camera with one trick: Fujifilm-style film simulation recipes, so photos look like film straight out of the camera.</p>
+          <div class="chips"><span class="chip">Android</span><span class="chip">Photography</span><span class="chip">Image processing</span></div>
+          <span class="soon">Private repo · in progress</span>
+        </div>
+      </article>
+      <article class="proj">
+        <div class="top" style="background:var(--mint)">📄</div>
+        <div class="body">
+          <h3>PDF → Word</h3>
+          <p>A free, open-source converter that turns PDFs into Word documents and keeps the layout and formatting. I built it because the free tools kept breaking them.</p>
+          <div class="chips"><span class="chip">Document tooling</span><span class="chip">Free engines</span><span class="chip">Open source</span></div>
+          <span class="soon">Prototype · coming soon</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <span class="kicker">Path so far</span>
+    <h2>Where I've been.</h2>
+    <div class="tl">
+      <div class="row">
+        <div class="when">2026 – now</div>
+        <div><h3>Associate Manager – Marketing</h3><div class="where">Healthcare · Bengaluru</div><p>PR across several business lines, plus MarCom, integrated campaigns, market research and product launches.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">2024 – 2026</div>
+        <div><h3>PGDM</h3><div class="where">MICA, Ahmedabad</div><p>Strategic marketing and communications.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">Apr – Jun 2025</div>
+        <div><h3>Management Trainee</h3><div class="where">NPCI International Payments</div><p>Summer internship that ended in a pre-placement offer.</p></div>
+      </div>
+      <div class="row">
+        <div class="when">2018 – 2023</div>
+        <div><h3>Integrated M.Sc., Life Sciences</h3><div class="where">NISER Bhubaneswar (HBNI)</div><p>CGPA 8.85/10, with a perfect 10.00 SGPA dissertation. I led design teams across three campus bodies, headed the Brain Matters neuroscience club for two terms, and was founding designer of <em>Inventa</em>, a science magazine spanning 10 national institutes.</p></div>
+      </div>
+    </div>
+    <div class="awards">
+      <span>KVPY Fellow · DST</span><span>INSPIRE Scholar</span><span>CAT 2023</span><span>English · Hindi · Bengali</span>
+    </div>
+  </div>
+</section>
+
+<section id="offhours">
+  <div class="wrap">
+    <span class="kicker" style="color:var(--ink)">Off hours</span>
+    <h2>Also, I make things.</h2>
+    <div class="off">
+      <div class="tile feature">
+        <span class="kicker">Personal brand</span>
+        <h3>Blanc Kanvass</h3>
+        <p>My research-driven Instagram, where I take a topic apart properly and then make it fun to read. Video is coming next.</p>
+        <p style="margin-top:14px"><a href="https://www.instagram.com/arnab.pa1/" target="_blank" rel="noopener" style="color:var(--sun)">@arnab.pa1 on Instagram →</a></p>
+      </div>
+      <div class="tile"><span class="kicker">🎨</span><h3>Painting</h3><p>Where the design habit started, long before brand guidelines.</p></div>
+      <div class="tile"><span class="kicker">📸</span><h3>Photography & reading</h3><p>Film looks, mostly. That's how FilmCam happened.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Let's talk.</h2>
+    <p>Hiring, collaborating, or you just want to talk science communication? I'm easy to reach.</p>
+    <div class="links">
+      <a href="mailto:arnab8351pal@gmail.com">✉️ arnab8351pal@gmail.com</a>
+      <a href="tel:+916296916703">📞 +91 62969 16703</a>
+      <a href="https://www.linkedin.com/in/arnab-pa1" target="_blank" rel="noopener">in LinkedIn</a>
+      <a href="https://github.com/MartianDINO" target="_blank" rel="noopener">⌘ GitHub</a>
+      <a href="https://www.instagram.com/arnab.pa1/" target="_blank" rel="noopener">◎ Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="y">2026</span> Arnab Pal · Built by hand, hosted on GitHub Pages</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
