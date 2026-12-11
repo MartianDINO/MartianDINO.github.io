@@ -289,6 +289,27 @@
   .lb-btn{position:absolute;background:var(--agar);color:var(--on-color);border:3px solid var(--line);border-radius:var(--r);width:50px;height:50px;font-size:22px;font-weight:900;cursor:pointer;box-shadow:4px 4px 0 #fff}
   .lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%}.lb-next{right:20px;top:50%}
 
+  /* ---------- short gallery rows + "view all" grid ---------- */
+  .pin-foot .arrow{font:inherit;font-weight:900;font-size:22px;width:50px;height:50px;flex:none;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:var(--r);box-shadow:4px 4px 0 var(--line);cursor:pointer;transition:transform .08s,box-shadow .08s}
+  .pin-foot .arrow:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+  .pin-foot .arrow:disabled{opacity:.35;cursor:default}
+  .pin-foot .view-all{flex:none;padding:11px 20px}
+  .more-card{flex:none;align-self:stretch;min-height:var(--ph,clamp(220px,44vh,440px));width:200px;font:inherit;font-stretch:125%;font-weight:900;font-size:30px;line-height:1;text-align:left;padding:22px;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:var(--r);box-shadow:8px 8px 0 var(--line);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:center}
+  .more-card small{font-size:15px;font-weight:700;font-stretch:100%}
+  .allview{position:fixed;inset:0;z-index:45;overflow-y:auto;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:0 0 60px}
+  .allview[hidden]{display:none}
+  .av-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;padding-bottom:18px;background:var(--paper);border-bottom:var(--b);margin-bottom:30px;box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+  .av-head h2{margin:0;font-size:clamp(28px,4vw,48px);max-width:none}
+  .av-head .lb-btn{position:static;flex:none}
+  .av-grid{columns:4 230px;column-gap:24px}
+  .av-grid button{display:block;width:100%;margin:0 0 24px;padding:0;break-inside:avoid;font:inherit;text-align:left;cursor:zoom-in;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:var(--r);box-shadow:6px 6px 0 var(--line);overflow:hidden;transition:transform .08s,box-shadow .08s}
+  .av-grid button:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--line)}
+  .av-grid img,.av-grid .ph{display:block;width:100%;height:auto;border-bottom:3px solid var(--line)}
+  .av-grid .ph{aspect-ratio:var(--ar,4/5)}
+  .av-grid span{display:block;padding:9px 12px;font-size:14px}
+  .av-grid b{display:block;font-stretch:112%}
+  body.av-open{overflow:hidden}
+
   /* off hours */
   .off{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
   .tile{padding:30px;border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);color:var(--on-color)}
@@ -337,7 +358,8 @@
     nav ul{display:none}
   }
   @media (max-width:640px){
-    .track .piece,.shot,.dcard{--ph:min(62vw,300px)}
+    .track .piece,.shot,.dcard,.more-card{--ph:min(62vw,300px)}
+    .pin-foot .progress{display:none}.pin-foot .view-all{margin-left:auto}
     .track{gap:22px}
     .posts{grid-template-columns:1fr}
     .row{grid-template-columns:1fr;gap:6px}
@@ -475,9 +497,11 @@
       <p class="art-intro">Pitch decks from MICA, one or two slides from each, then design work from NISER clubs and fests and the <em>Inventa</em> science magazine. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any piece to see it larger.</span></p>
     </div>
     <div class="viewport"><div class="track" id="design-track"></div></div>
-    <div class="wrap pin-foot" aria-hidden="true">
-      <div class="progress"><span class="bar"></span></div>
-      <span class="count"></span>
+    <div class="wrap pin-foot">
+      <button class="arrow" data-dir="-1" aria-label="Scroll back">←</button>
+      <button class="arrow" data-dir="1" aria-label="Scroll forward">→</button>
+      <div class="progress" aria-hidden="true"><span class="bar"></span></div>
+      <button class="btn white view-all">View all</button>
     </div>
   </div>
 </section>
@@ -539,9 +563,11 @@
       <p class="art-intro">Light, old buildings, streets and far too many cats, mostly shot on a phone. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any frame to see it larger.</span></p>
     </div>
     <div class="viewport"><div class="track" id="photo-track"></div></div>
-    <div class="wrap pin-foot" aria-hidden="true">
-      <div class="progress"><span class="bar"></span></div>
-      <span class="count"></span>
+    <div class="wrap pin-foot">
+      <button class="arrow" data-dir="-1" aria-label="Scroll back">←</button>
+      <button class="arrow" data-dir="1" aria-label="Scroll forward">→</button>
+      <div class="progress" aria-hidden="true"><span class="bar"></span></div>
+      <button class="btn white view-all">View all</button>
     </div>
   </div>
 </section>
@@ -556,12 +582,19 @@
       <p class="art-intro">Digital paintings, ink, watercolour and acrylic. A lot of these began as daily drawing challenges I didn't quite finish on time. <span class="hint" data-pick='["Select any piece to see it larger.", "Click one to open it full size.", "Tap any card for a closer look.", "Open any of them to see the details.", "Each one opens bigger if you click it."]'>Select any piece to see it full size.</span></p>
     </div>
     <div class="viewport"><div class="track" id="gallery"></div></div>
-    <div class="wrap pin-foot" aria-hidden="true">
-      <div class="progress"><span class="bar"></span></div>
-      <span class="count"></span>
+    <div class="wrap pin-foot">
+      <button class="arrow" data-dir="-1" aria-label="Scroll back">←</button>
+      <button class="arrow" data-dir="1" aria-label="Scroll forward">→</button>
+      <div class="progress" aria-hidden="true"><span class="bar"></span></div>
+      <button class="btn white view-all">View all</button>
     </div>
   </div>
 </section>
+
+<div class="allview" id="allview" role="dialog" aria-modal="true" aria-labelledby="av-title" hidden>
+  <div class="wrap av-head"><h2 id="av-title"></h2><button class="lb-btn av-close" id="av-close" aria-label="Close">✕</button></div>
+  <div class="wrap"><div class="av-grid" id="av-grid"></div></div>
+</div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
   <button class="lb-btn lb-close" id="lb-close" aria-label="Close">✕</button>
@@ -618,6 +651,7 @@
 document.getElementById('y').textContent = new Date().getFullYear();
 
 /* Sections switched on in config.json. Add ?preview to the URL to see them before they go live. */
+window.__galleries = {}; window.__CAP = 6;
 (async function () {
   const preview = new URLSearchParams(location.search).has('preview');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -676,7 +710,8 @@ document.getElementById('y').textContent = new Date().getFullYear();
       ? '<img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.outerHTML=\'<div class=ph style=background:#333></div>\'">'
       : '<div class="ph" style="background:' + esc(p.color || '#444') + ';--ar:' + esc(p.ratio || '4/5') + '"></div>';
     const meta = p => [p.medium, p.year].filter(Boolean).map(esc).join(', ');
-    document.getElementById('gallery').innerHTML = pieces.map((p, i) =>
+    window.__galleries.art = {items: pieces, title: 'Paintings and artwork', thumb: p => media(p), cap: (p, i) => '<b>Fig. ' + (i + 1) + ', ' + esc(p.title) + '</b>' + meta(p), open: i => open(i)};
+    document.getElementById('gallery').innerHTML = pieces.slice(0, window.__CAP).map((p, i) =>
       '<button class="piece" data-i="' + i + '" aria-label="View ' + esc(p.title) + '">' + media(p) +
       '<figcaption><span class="fig">Fig. ' + (i + 1) + '</span><b>' + esc(p.title) + '</b>' + meta(p) + '</figcaption></button>').join('');
     document.querySelectorAll('#gallery img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
@@ -714,7 +749,8 @@ document.getElementById('y').textContent = new Date().getFullYear();
   if (ph.enabled && shots.length) {
     show('photos');
     const t = document.getElementById('photo-track');
-    t.innerHTML = shots.map((p, i) => '<button class="shot" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc(p.place || '') + '</figcaption></button>').join('');
+    window.__galleries.photos = {items: shots, title: 'Things I noticed', thumb: p => '<img src="' + esc(p.file) + '" alt="" loading="lazy">', cap: p => '<b>' + esc(p.title) + '</b>' + esc(p.place || ''), open: i => openP(i)};
+    t.innerHTML = shots.slice(0, window.__CAP).map((p, i) => '<button class="shot" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc(p.place || '') + '</figcaption></button>').join('');
     t.querySelectorAll('img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
     const lb = document.getElementById('lightbox');
     let cur = 0;
@@ -735,7 +771,8 @@ document.getElementById('y').textContent = new Date().getFullYear();
   if (dz.enabled && dItems.length) {
     show('design');
     const t = document.getElementById('design-track');
-    t.innerHTML = dItems.map((p, i) => '<button class="dcard" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')) + '</figcaption></button>').join('');
+    window.__galleries.design = {items: dItems, title: 'Posters, decks and a magazine', thumb: p => '<img src="' + esc(p.file) + '" alt="" loading="lazy">', cap: p => '<b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')), open: i => openD(i)};
+    t.innerHTML = dItems.slice(0, window.__CAP).map((p, i) => '<button class="dcard" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')) + '</figcaption></button>').join('');
     t.querySelectorAll('img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
     const lb = document.getElementById('lightbox');
     let cur = 0;
@@ -900,59 +937,54 @@ document.getElementById('y').textContent = new Date().getFullYear();
   update();
 })();
 
-/* ---------- Horizontal scrollers: vertical scroll drives sideways movement ---------- */
+/* ---------- Gallery rows: a short, swipeable row plus a "view all" grid ---------- */
 (function () {
-  const NAV = 68, SPEED = 1.5; /* sideways pixels per pixel scrolled */
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const secs = [...document.querySelectorAll('.hscroll')];
-  const state = new Map();
-  const count = (sec, p) => {
-    const items = sec.querySelectorAll('.track > *').length;
-    if (!items) return;
-    const n = Math.min(items, Math.round(p * (items - 1)) + 1);
-    sec.querySelector('.count').textContent = (sec.dataset.label || '') + ' ' + n + ' of ' + items;
-    sec.querySelector('.bar').style.width = (p * 100).toFixed(2) + '%';
+  const av = document.getElementById('allview'), grid = document.getElementById('av-grid'), lb = document.getElementById('lightbox');
+  let lastFocus = null;
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const openAll = id => {
+    const g = window.__galleries[id]; if (!g) return;
+    lastFocus = document.activeElement;
+    document.getElementById('av-title').textContent = g.title + ' (' + g.items.length + ')';
+    grid.innerHTML = g.items.map((p, i) => '<button data-i="' + i + '" aria-label="View ' + esc(p.title) + '">' + g.thumb(p) + '<span>' + g.cap(p, i) + '</span></button>').join('');
+    grid.onclick = e => { const b = e.target.closest('button'); if (b) g.open(+b.dataset.i); };
+    av.hidden = false; av.scrollTop = 0; document.body.classList.add('av-open');
+    document.getElementById('av-close').focus();
   };
-  const layout = () => {
-    secs.forEach(sec => {
-      if (sec.hidden) return;
-      const pin = sec.querySelector('.pin'), track = sec.querySelector('.track'), vp = sec.querySelector('.viewport');
-      const horizontal = !reduce && innerWidth >= 760;
-      sec.classList.toggle('pinned', horizontal);
-      if (!horizontal) { sec.style.height = ''; track.style.transform = ''; state.delete(sec); count(sec, vp.scrollWidth > vp.clientWidth ? vp.scrollLeft / (vp.scrollWidth - vp.clientWidth) : 0); return; }
-      const dist = Math.max(0, track.scrollWidth - vp.clientWidth);
-      const pinH = pin.offsetHeight;
-      sec.style.height = (pinH + dist / SPEED) + 'px';
-      state.set(sec, {dist, pinH, track});
-    });
-    update();
+  const closeAll = () => { av.hidden = true; document.body.classList.remove('av-open'); lastFocus && lastFocus.focus(); };
+  document.getElementById('av-close').onclick = closeAll;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !av.hidden && !lb.classList.contains('open')) closeAll(); }, true);
+
+  const update = sec => {
+    const vp = sec.querySelector('.viewport'), max = vp.scrollWidth - vp.clientWidth;
+    const p = max > 0 ? vp.scrollLeft / max : 0;
+    sec.querySelector('.bar').style.width = (max > 0 ? Math.max(8, p * 100) : 100).toFixed(1) + '%';
+    const [back, fwd] = sec.querySelectorAll('.arrow');
+    back.disabled = vp.scrollLeft < 4; fwd.disabled = vp.scrollLeft > max - 4;
   };
-  const update = () => {
-    state.forEach(({dist, track}, sec) => {
-      const r = sec.getBoundingClientRect();
-      const total = sec.offsetHeight - sec.querySelector('.pin').offsetHeight;
-      const p = total > 0 ? Math.min(1, Math.max(0, (NAV - r.top) / total)) : 0;
-      track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
-      count(sec, p);
-    });
-  };
-  /* keyboard: bring a focused piece into view by scrolling the page to it */
-  secs.forEach(sec => {
-    sec.addEventListener('focusin', e => {
-      const st = state.get(sec); if (!st) return;
-      const item = e.target.closest('.track > *'); if (!item) return;
-      const vp = sec.querySelector('.viewport');
-      const p = Math.min(1, Math.max(0, (item.offsetLeft + item.offsetWidth / 2 - vp.clientWidth / 2) / (st.dist || 1)));
-      const total = sec.offsetHeight - sec.querySelector('.pin').offsetHeight;
-      scrollTo({top: sec.offsetTop - NAV + p * total, behavior: reduce ? 'auto' : 'smooth'});
-    });
-    sec.querySelector('.viewport').addEventListener('scroll', () => { if (!state.has(sec)) layout(); }, {passive: true});
+  const build = () => secs.forEach(sec => {
+    if (sec.hidden) return;
+    const id = sec.id, g = window.__galleries[id], track = sec.querySelector('.track');
+    if (!g) return;
+    const more = g.items.length > window.__CAP;
+    const btn = sec.querySelector('.view-all');
+    btn.hidden = !more; btn.textContent = 'View all ' + g.items.length;
+    if (more && !track.querySelector('.more-card')) {
+      track.insertAdjacentHTML('beforeend', '<button class="more-card"><span>' + (g.items.length - window.__CAP) + ' more</span><small>See all ' + g.items.length + ' in a grid →</small></button>');
+    }
+    update(sec);
   });
-  let ticking = false;
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, {passive: true});
-  addEventListener('resize', layout);
-  window.__hscrollRefresh = layout;
-  layout();
+  secs.forEach(sec => {
+    const vp = sec.querySelector('.viewport');
+    sec.querySelectorAll('.arrow').forEach(a => a.onclick = () => vp.scrollBy({left: +a.dataset.dir * vp.clientWidth * 0.75, behavior: 'smooth'}));
+    sec.querySelector('.view-all').onclick = () => openAll(sec.id);
+    sec.querySelector('.track').addEventListener('click', e => { if (e.target.closest('.more-card')) openAll(sec.id); });
+    vp.addEventListener('scroll', () => update(sec), {passive: true});
+  });
+  addEventListener('resize', () => secs.forEach(s => !s.hidden && update(s)));
+  window.__hscrollRefresh = build;
+  build();
 })();
 
 /* ---------- Light randomisation: the page shouldn't read the same twice ---------- */
