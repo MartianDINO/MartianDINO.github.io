@@ -270,9 +270,15 @@
         "year": "2025"
       },
       {
-        "file": "design/hul-semiotics.jpg",
-        "title": "HUL: semiotics, step by step",
-        "note": "How we decoded men’s grooming packs. MICA team project",
+        "file": "design/mubi-cover.jpg",
+        "title": "MUBI: growing a niche streamer",
+        "note": "My solo brand audit and funnel study. MICA",
+        "year": "2024"
+      },
+      {
+        "file": "design/hul-codemap.jpg",
+        "title": "HUL: packaging codemap",
+        "note": "The 2x2 that found the empty quadrant in men’s grooming packs",
         "year": "2025"
       },
       {
@@ -288,9 +294,15 @@
         "year": "2025"
       },
       {
-        "file": "design/earthful-insight.jpg",
-        "title": "Earthful, the insight",
-        "note": "Why people in India give up on plant protein",
+        "file": "design/mubi-funnel.jpg",
+        "title": "MUBI, the funnel",
+        "note": "Survey results: why people don’t subscribe",
+        "year": "2024"
+      },
+      {
+        "file": "design/hul-semiotics.jpg",
+        "title": "HUL: semiotics, step by step",
+        "note": "How we decoded men’s grooming packs. MICA team project",
         "year": "2025"
       },
       {
@@ -300,9 +312,15 @@
         "year": "2025"
       },
       {
-        "file": "design/hul-packs.jpg",
-        "title": "HUL: what male packs lack",
-        "note": "Eight gaps against female and unisex packs",
+        "file": "design/earthful-insight.jpg",
+        "title": "Earthful, the insight",
+        "note": "Why people in India give up on plant protein",
+        "year": "2025"
+      },
+      {
+        "file": "design/hul-ethnography.jpg",
+        "title": "HUL: salon ethnography",
+        "note": "Fieldwork in men’s salons, read as \"social laboratories\"",
         "year": "2025"
       },
       {
@@ -395,9 +413,11 @@
     "enabled": false,
     "topics": [
       "Science",
-      "Politics",
       "Marketing",
-      "Psychology"
+      "Sociology",
+      "Politics",
+      "Psychology",
+      "Everything else"
     ],
     "items": []
   }

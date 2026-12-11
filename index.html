@@ -461,7 +461,7 @@
   <div class="wrap">
     <div class="head-row">
       <h2>Longform.</h2>
-      <p class="lf-intro" data-pick='["Longer pieces on science, politics, marketing and psychology. The ones that didn&#39;t fit in a caption.", "Science, politics, marketing and psychology, when I have more to say than a post allows.", "Essays on science, politics, marketing and psychology. Grab a coffee first."]'>Longer pieces on science, politics, marketing and psychology. The ones that didn't fit in a caption.</p>
+      <p class="lf-intro" data-pick='["Longer pieces on science, marketing, sociology, politics and anything else under the bright blue sky. The ones that didn&#39;t fit in a caption.", "Science, sociology, politics, marketing, and whatever else won't leave me alone.", "Essays on science, marketing, sociology, politics and the rest of it. Grab a coffee first."]'>Longer pieces on science, marketing, sociology, politics and anything else under the bright blue sky. The ones that didn't fit in a caption.</p>
     </div>
     <div class="lf-filters" role="group" aria-label="Filter essays by topic" id="lf-filters"></div>
     <ol class="lf-list" id="lf-list"></ol>
@@ -738,7 +738,7 @@ document.getElementById('y').textContent = new Date().getFullYear();
   }
   if ((lf.enabled || preview) && essays.length) {
     show('longform');
-    const tc = {Science: 'var(--chloro)', Politics: 'var(--stain)', Marketing: 'var(--agar)', Psychology: 'var(--litmus)'};
+    const tc = {Science: 'var(--chloro)', Politics: 'var(--stain)', Marketing: 'var(--agar)', Psychology: 'var(--litmus)', Sociology: '#FF8A3D', 'Everything else': '#C9B8FF'};
     const topics = ['All', ...new Set([...(lf.topics || []), ...essays.map(e => e.topic).filter(Boolean)])];
     const filters = document.getElementById('lf-filters'), list = document.getElementById('lf-list'), empty = document.getElementById('lf-empty');
     filters.innerHTML = topics.map(t => '<button class="lf-chip" data-t="' + esc(t) + '" aria-pressed="' + (t === 'All') + '" style="--tc:' + (tc[t] || '#fff') + '">' + esc(t) + '</button>').join('');
