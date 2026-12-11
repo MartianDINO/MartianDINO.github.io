@@ -198,6 +198,17 @@
   /* art */
   #art{background:var(--stain);color:#000}
   #art h2{color:#000}
+  #photos{background:var(--litmus);color:#fff}
+  #photos h2,#photos .art-intro{color:#fff}
+  #photos .progress{border-color:#000}
+  #photos .count{color:#fff}
+  .shot{flex:none;margin:0;padding:0;border:3px solid #000;border-radius:var(--r);background:#111;box-shadow:8px 8px 0 #000;cursor:zoom-in;color:#fff;font:inherit;text-align:left;transition:transform .15s;scroll-snap-align:center}
+  .shot img{display:block;height:var(--ph,clamp(220px,46vh,460px));width:auto;border-bottom:3px solid #000}
+  .shot figcaption{padding:10px 14px;font-size:14px;background:#111}
+  .shot figcaption b{display:block;font-stretch:112%;font-size:16px}
+  .shot:nth-child(odd){transform:translateY(-10px)}
+  .shot:nth-child(even){transform:translateY(12px)}
+  .shot:hover,.shot:focus-visible{transform:none}
   /* ---------- horizontal scroller (pinned while you scroll down) ---------- */
   .hscroll{padding:0}
   .hscroll .pin{padding:72px 0 48px;overflow:hidden}
@@ -281,7 +292,7 @@
     nav ul{display:none}
   }
   @media (max-width:640px){
-    .track .piece{--ph:min(62vw,300px)}
+    .track .piece,.shot{--ph:min(62vw,300px)}
     .track{gap:22px}
     .posts{grid-template-columns:1fr}
     .row{grid-template-columns:1fr;gap:6px}
@@ -305,6 +316,7 @@
         <li><a href="#build">Builds</a></li>
         <li data-section="writing" hidden><a href="#writing">Writing</a></li>
         <li><a href="#path">Path</a></li>
+        <li data-section="photos" hidden><a href="#photos">Photos</a></li>
         <li data-section="art" hidden><a href="#art">Art</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -444,6 +456,23 @@
   </div>
 </section>
 
+<section id="photos" class="hscroll" data-section="photos" data-label="Frame" hidden>
+  <div class="pin">
+    <div class="wrap pin-head">
+      <div class="head-row">
+        <h2>Things I noticed.</h2>
+        <a class="btn white" href="https://www.instagram.com/arnab.pa1/" target="_blank" rel="noopener">More on Instagram</a>
+      </div>
+      <p class="art-intro">Photographs of light, buildings, streets and a lot of cats, mostly shot on a phone. Select any frame to see it larger.</p>
+    </div>
+    <div class="viewport"><div class="track" id="photo-track"></div></div>
+    <div class="wrap pin-foot" aria-hidden="true">
+      <div class="progress"><span class="bar"></span></div>
+      <span class="count"></span>
+    </div>
+  </div>
+</section>
+
 <section id="art" class="hscroll" data-section="art" data-label="Fig." hidden>
   <div class="pin">
     <div class="wrap pin-head">
@@ -480,7 +509,8 @@
       </div>
       <div class="tile t2"><h3>Painting</h3><p>Where the design habit started, long before brand guidelines.</p>
         <a class="thumbs" href="#art" data-section="art" hidden aria-label="See the art gallery"><img src="art/apple.jpg" alt="" loading="lazy"><img src="art/raven.jpg" alt="" loading="lazy"><img src="art/sailboat.jpg" alt="" loading="lazy"></a></div>
-      <div class="tile t3"><h3>Photography and reading</h3><p>Film looks, mostly. That's how FilmCam happened.</p></div>
+      <div class="tile t3"><h3>Photography and reading</h3><p>Film looks, mostly. That's how FilmCam happened.</p>
+        <a class="thumbs" href="#photos" data-section="photos" hidden aria-label="See the photographs"><img src="photos/stepwell.jpg" alt="" loading="lazy"><img src="photos/black-cat.jpg" alt="" loading="lazy"><img src="photos/bridge.jpg" alt="" loading="lazy"></a></div>
     </div>
   </div>
 </section>
@@ -586,22 +616,44 @@ document.getElementById('y').textContent = new Date().getFullYear();
       const p = pieces[cur];
       document.getElementById('lb-media').innerHTML = media(p);
       document.getElementById('lb-cap').innerHTML = '<b>Fig. ' + (cur + 1) + ', ' + esc(p.title) + '</b>' + meta(p);
-      lb.classList.add('open');
+      lb.classList.add('open'); lb.dataset.mode = 'art';
     };
     const close = () => lb.classList.remove('open');
     document.getElementById('gallery').addEventListener('click', e => {
       const b = e.target.closest('.piece'); if (b) open(+b.dataset.i);
     });
     document.getElementById('lb-close').onclick = close;
-    document.getElementById('lb-prev').onclick = () => open(cur - 1);
-    document.getElementById('lb-next').onclick = () => open(cur + 1);
+    const nav = d => lb.dataset.mode === 'photos' && window.__photoNav ? window.__photoNav(d) : open(cur + d);
+    document.getElementById('lb-prev').onclick = () => nav(-1);
+    document.getElementById('lb-next').onclick = () => nav(1);
     lb.addEventListener('click', e => { if (e.target === lb) close(); });
     document.addEventListener('keydown', e => {
       if (!lb.classList.contains('open')) return;
       if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') open(cur - 1);
-      if (e.key === 'ArrowRight') open(cur + 1);
+      if (e.key === 'ArrowLeft') nav(-1);
+      if (e.key === 'ArrowRight') nav(1);
     });
+  }
+
+  /* ---------- Photos ---------- */
+  const ph = cfg.photos || {};
+  const shots = ph.items || [];
+  if (ph.enabled && shots.length) {
+    show('photos');
+    const t = document.getElementById('photo-track');
+    t.innerHTML = shots.map((p, i) => '<button class="shot" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc(p.place || '') + '</figcaption></button>').join('');
+    t.querySelectorAll('img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
+    const lb = document.getElementById('lightbox');
+    let cur = 0;
+    const openP = i => {
+      cur = (i + shots.length) % shots.length; const p = shots[cur];
+      document.getElementById('lb-media').innerHTML = '<img src="' + esc(p.file) + '" alt="' + esc(p.title) + '">';
+      document.getElementById('lb-cap').innerHTML = '<b>' + esc(p.title) + '</b>' + esc(p.place || '');
+      lb.classList.add('open'); lb.dataset.mode = 'photos';
+    };
+    t.addEventListener('click', e => { const b = e.target.closest('.shot'); if (b) openP(+b.dataset.i); });
+    window.__photoNav = d => openP(cur + d);
+    window.__hscrollRefresh && window.__hscrollRefresh();
   }
 
   /* ---------- Open to ---------- */

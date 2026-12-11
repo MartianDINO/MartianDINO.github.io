@@ -178,5 +178,86 @@
   },
   "analytics": {
     "goatcounterCode": ""
+  },
+  "photos": {
+    "enabled": true,
+    "instagram": "https://www.instagram.com/arnab.pa1/",
+    "items": [
+      {
+        "file": "photos/stepwell.jpg",
+        "title": "Stepwell, looking up",
+        "place": "Ahmedabad"
+      },
+      {
+        "file": "photos/humayun.jpg",
+        "title": "Humayun’s Tomb",
+        "place": "Delhi"
+      },
+      {
+        "file": "photos/lights.jpg",
+        "title": "Puja lights",
+        "place": "Kolkata"
+      },
+      {
+        "file": "photos/ginger-cats.jpg",
+        "title": "Two cats, one patch of sun",
+        "place": ""
+      },
+      {
+        "file": "photos/fortune.jpg",
+        "title": "Fortune, on sale now",
+        "place": ""
+      },
+      {
+        "file": "photos/peacock.jpg",
+        "title": "Peacock in the leaves",
+        "place": ""
+      },
+      {
+        "file": "photos/canopy.jpg",
+        "title": "Terminal canopy at dusk",
+        "place": ""
+      },
+      {
+        "file": "photos/threads.jpg",
+        "title": "Thread shop",
+        "place": ""
+      },
+      {
+        "file": "photos/boat.jpg",
+        "title": "Crow and boat",
+        "place": "Daman"
+      },
+      {
+        "file": "photos/black-cat.jpg",
+        "title": "Black cat",
+        "place": ""
+      },
+      {
+        "file": "photos/pigeon.jpg",
+        "title": "I think, therefore I am",
+        "place": ""
+      },
+      {
+        "file": "photos/bridge.jpg",
+        "title": "Howrah Bridge",
+        "place": "Kolkata"
+      },
+      {
+        "file": "photos/teapot.jpg",
+        "title": "Tea for one",
+        "place": ""
+      },
+      {
+        "file": "photos/tabby-bowl.jpg",
+        "title": "Waiting for dinner",
+        "place": ""
+      },
+      {
+        "file": "photos/moon.jpg",
+        "title": "Waxing moon",
+        "place": ""
+      }
+    ]
   }
 }
