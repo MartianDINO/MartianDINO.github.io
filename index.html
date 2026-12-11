@@ -198,11 +198,30 @@
   /* art */
   #art{background:var(--stain);color:#000}
   #art h2{color:#000}
-  .art-intro{font-size:19px;max-width:52ch;margin:-12px 0 40px;font-weight:600}
-  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:26px}
+  /* ---------- horizontal scroller (pinned while you scroll down) ---------- */
+  .hscroll{padding:0}
+  .hscroll .pin{padding:72px 0 48px;overflow:hidden}
+  .hscroll.pinned .pin{position:sticky;top:68px;height:calc(100vh - 68px);display:flex;flex-direction:column;justify-content:center;padding:20px 0 26px}
+  .hscroll .head-row{margin-bottom:10px}
+  .hscroll h2{font-size:clamp(34px,4.6vw,62px);max-width:none}
+  .art-intro{font-size:18px;max-width:60ch;font-weight:600}
+  .viewport{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .viewport::-webkit-scrollbar{display:none}
+  .hscroll.pinned .viewport{overflow:hidden;scroll-snap-type:none}
+  .track{display:flex;align-items:flex-start;gap:34px;width:max-content;padding:22px max(28px,calc((100vw - 1180px)/2 + 28px)) 22px;will-change:transform}
+  .track .piece{flex:none;width:auto;scroll-snap-align:center}
+  .track .piece:nth-child(odd){transform:rotate(-1.2deg)}
+  .track .piece:nth-child(even){transform:rotate(1deg) translateY(14px)}
+  .track .piece:hover,.track .piece:focus-visible{transform:none}
   .piece .fig{display:block;font-size:13px;font-style:italic;font-weight:700}
-  .piece{margin:0;cursor:zoom-in;border:3px solid #000;border-radius:var(--r);background:#fff;box-shadow:8px 8px 0 #000;display:block;width:100%;padding:0;text-align:left;color:#000;font:inherit;overflow:hidden}
-  .piece img,.piece .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:3px solid #000}
+  .hscroll .pin > .wrap{width:100%}
+  .pin-foot{display:flex;align-items:center;gap:18px;margin-top:6px}
+  .progress{flex:1;height:16px;border:3px solid #000;background:#fff;border-radius:var(--r);box-shadow:3px 3px 0 #000;overflow:hidden}
+  .progress .bar{display:block;height:100%;width:0;background:#000}
+  .count{font-stretch:112%;font-weight:800;font-size:16px;min-width:8.5em;text-align:right}
+  .piece{margin:0;cursor:zoom-in;transition:transform .15s;border:3px solid #000;border-radius:var(--r);background:#fff;box-shadow:8px 8px 0 #000;display:block;width:100%;padding:0;text-align:left;color:#000;font:inherit;overflow:hidden}
+  .piece img,.piece .ph{display:block;height:var(--ph,clamp(220px,44vh,440px));width:auto;border-bottom:3px solid #000}
+  .piece .ph{aspect-ratio:var(--ar,4/5)}
   .piece figcaption{padding:12px 16px;font-size:15px}
   .piece figcaption b{font-stretch:112%;font-size:18px;display:block}
   .lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
@@ -262,6 +281,8 @@
     nav ul{display:none}
   }
   @media (max-width:640px){
+    .track .piece{--ph:min(62vw,300px)}
+    .track{gap:22px}
     .posts{grid-template-columns:1fr}
     .row{grid-template-columns:1fr;gap:6px}
     section{padding:72px 0}
@@ -423,14 +444,20 @@
   </div>
 </section>
 
-<section id="art" data-section="art" hidden>
-  <div class="wrap">
-    <div class="head-row">
-      <h2>Paintings and artwork.</h2>
-      <a class="btn white" id="art-ig" href="https://www.instagram.com/dinosaurs.layed.eggs/" target="_blank" rel="noopener">More on Instagram</a>
+<section id="art" class="hscroll" data-section="art" data-label="Fig." hidden>
+  <div class="pin">
+    <div class="wrap pin-head">
+      <div class="head-row">
+        <h2>Paintings and artwork.</h2>
+        <a class="btn white" id="art-ig" href="https://www.instagram.com/dinosaurs.layed.eggs/" target="_blank" rel="noopener">More on Instagram</a>
+      </div>
+      <p class="art-intro">Digital paintings, ink drawings, watercolour and acrylic. Most started as daily drawing challenges. Select any piece to see it full size.</p>
     </div>
-    <p class="art-intro">Digital paintings, ink drawings, watercolour and acrylic. Most started as daily drawing challenges. Select any piece to see it full size.</p>
-    <div class="gallery" id="gallery"></div>
+    <div class="viewport"><div class="track" id="gallery"></div></div>
+    <div class="wrap pin-foot" aria-hidden="true">
+      <div class="progress"><span class="bar"></span></div>
+      <span class="count"></span>
+    </div>
   </div>
 </section>
 
@@ -549,6 +576,8 @@ document.getElementById('y').textContent = new Date().getFullYear();
     document.getElementById('gallery').innerHTML = pieces.map((p, i) =>
       '<button class="piece" data-i="' + i + '" aria-label="View ' + esc(p.title) + '">' + media(p) +
       '<figcaption><span class="fig">Fig. ' + (i + 1) + '</span><b>' + esc(p.title) + '</b>' + meta(p) + '</figcaption></button>').join('');
+    document.querySelectorAll('#gallery img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
+    window.__hscrollRefresh && window.__hscrollRefresh();
 
     const lb = document.getElementById('lightbox');
     let cur = 0;
@@ -685,6 +714,61 @@ document.getElementById('y').textContent = new Date().getFullYear();
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, {passive: true});
   addEventListener('resize', update);
   update();
+})();
+
+/* ---------- Horizontal scrollers: vertical scroll drives sideways movement ---------- */
+(function () {
+  const NAV = 68, SPEED = 1.5; /* sideways pixels per pixel scrolled */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const secs = [...document.querySelectorAll('.hscroll')];
+  const state = new Map();
+  const count = (sec, p) => {
+    const items = sec.querySelectorAll('.track > *').length;
+    if (!items) return;
+    const n = Math.min(items, Math.round(p * (items - 1)) + 1);
+    sec.querySelector('.count').textContent = (sec.dataset.label || '') + ' ' + n + ' of ' + items;
+    sec.querySelector('.bar').style.width = (p * 100).toFixed(2) + '%';
+  };
+  const layout = () => {
+    secs.forEach(sec => {
+      if (sec.hidden) return;
+      const pin = sec.querySelector('.pin'), track = sec.querySelector('.track'), vp = sec.querySelector('.viewport');
+      const horizontal = !reduce && innerWidth >= 760;
+      sec.classList.toggle('pinned', horizontal);
+      if (!horizontal) { sec.style.height = ''; track.style.transform = ''; state.delete(sec); count(sec, vp.scrollWidth > vp.clientWidth ? vp.scrollLeft / (vp.scrollWidth - vp.clientWidth) : 0); return; }
+      const dist = Math.max(0, track.scrollWidth - vp.clientWidth);
+      const pinH = pin.offsetHeight;
+      sec.style.height = (pinH + dist / SPEED) + 'px';
+      state.set(sec, {dist, pinH, track});
+    });
+    update();
+  };
+  const update = () => {
+    state.forEach(({dist, track}, sec) => {
+      const r = sec.getBoundingClientRect();
+      const total = sec.offsetHeight - sec.querySelector('.pin').offsetHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, (NAV - r.top) / total)) : 0;
+      track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
+      count(sec, p);
+    });
+  };
+  /* keyboard: bring a focused piece into view by scrolling the page to it */
+  secs.forEach(sec => {
+    sec.addEventListener('focusin', e => {
+      const st = state.get(sec); if (!st) return;
+      const item = e.target.closest('.track > *'); if (!item) return;
+      const vp = sec.querySelector('.viewport');
+      const p = Math.min(1, Math.max(0, (item.offsetLeft + item.offsetWidth / 2 - vp.clientWidth / 2) / (st.dist || 1)));
+      const total = sec.offsetHeight - sec.querySelector('.pin').offsetHeight;
+      scrollTo({top: sec.offsetTop - NAV + p * total, behavior: reduce ? 'auto' : 'smooth'});
+    });
+    sec.querySelector('.viewport').addEventListener('scroll', () => { if (!state.has(sec)) layout(); }, {passive: true});
+  });
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, {passive: true});
+  addEventListener('resize', layout);
+  window.__hscrollRefresh = layout;
+  layout();
 })();
 </script>
 </body>
