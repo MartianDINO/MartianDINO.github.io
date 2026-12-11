@@ -1,0 +1,24 @@
+name: Update writing from Substack
+
+on:
+  schedule:
+    - cron: "30 1 * * *"   # every day, 7:00 am IST
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+  push:
+    paths: [config.json]    # runs as soon as you switch writing on
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/fetch_substack.py
+      - name: Commit if posts changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add writing.json
+          git diff --cached --quiet || (git commit -m "Update writing from Substack" && git push)

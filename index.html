@@ -123,6 +123,45 @@
   .links a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
   footer{background:var(--ink);color:var(--cream);text-align:center;padding:22px;font-size:14px}
 
+  /* toggled sections: hidden until switched on in config.json */
+  [data-section][hidden]{display:none!important}
+  .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+  .head-row h2{margin-bottom:0}
+
+  /* writing */
+  .posts{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+  .post{display:flex;flex-direction:column;background:#fff;border:var(--line);border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:6px 6px 0 var(--coral);transition:transform .12s,box-shadow .12s}
+  .post:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--coral)}
+  .post .thumb{aspect-ratio:16/8;background:var(--pink) center/cover no-repeat;border-bottom:var(--line)}
+  .post .pb{padding:24px;display:flex;flex-direction:column;flex:1}
+  .post time{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--cobalt)}
+  .post h3{font-family:var(--display);font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 10px}
+  .post p{font-size:15px;flex:1}
+  .post .more{font-weight:700;margin-top:14px;border-bottom:3px solid var(--coral);align-self:flex-start}
+  .empty-note{font-weight:600;opacity:.7}
+
+  /* art */
+  #art{background:var(--ink);color:var(--cream)}
+  #art .kicker{color:var(--pink)}
+  #art .btn.alt{background:var(--cream)}
+  .gallery{columns:3 280px;column-gap:20px}
+  .piece{break-inside:avoid;margin:0 0 20px;cursor:zoom-in;border:3px solid var(--cream);border-radius:18px;overflow:hidden;background:#222;display:block;width:100%;padding:0;text-align:left;color:inherit;font:inherit}
+  .piece img,.piece .ph{display:block;width:100%;height:auto}
+  .piece .ph{aspect-ratio:var(--ar,4/5)}
+  .piece figcaption{padding:12px 16px;font-size:14px;background:var(--ink)}
+  .piece figcaption b{font-family:var(--display);font-size:18px;display:block;color:#fff}
+  .lightbox{position:fixed;inset:0;z-index:50;background:rgba(21,18,15,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img,.lightbox .ph{max-width:min(92vw,1100px);max-height:78vh;border:3px solid var(--cream);border-radius:14px}
+  .lightbox .ph{width:min(70vw,520px);aspect-ratio:4/5}
+  .lightbox .cap{color:var(--cream);margin-top:16px;text-align:center}
+  .lightbox .cap b{font-family:var(--display);font-size:22px;display:block;color:#fff}
+  .lb-btn{position:absolute;background:var(--sun);border:var(--line);border-radius:12px;width:48px;height:48px;font-size:22px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 #000}
+  .lb-close{top:20px;right:20px}.lb-prev{left:20px;top:50%}.lb-next{right:20px;top:50%}
+
+  .preview-badge{position:fixed;bottom:18px;left:18px;z-index:40;background:var(--sun);border:var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:13px;box-shadow:3px 3px 0 var(--ink)}
+  @media (max-width:760px){.posts{grid-template-columns:1fr}.lb-prev,.lb-next{top:auto;bottom:20px}}
+
   @media (max-width:960px){
     .hero .wrap,.about{grid-template-columns:1fr}
     .stack{height:380px;max-width:480px}
@@ -145,7 +184,9 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#build">Things I build</a></li>
+      <li data-section="writing" hidden><a href="#writing">Writing</a></li>
       <li><a href="#path">Path</a></li>
+      <li data-section="art" hidden><a href="#art">Art</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -238,6 +279,16 @@
   </div>
 </section>
 
+<section id="writing" data-section="writing" hidden>
+  <div class="wrap">
+    <div class="head-row">
+      <div><span class="kicker">Writing</span><h2>Notes &amp; essays.</h2></div>
+      <a class="btn" id="subscribe" href="#" target="_blank" rel="noopener">Subscribe on Substack →</a>
+    </div>
+    <div class="posts" id="posts"><p class="empty-note">New posts are on their way.</p></div>
+  </div>
+</section>
+
 <section id="path">
   <div class="wrap">
     <span class="kicker">Path so far</span>
@@ -265,6 +316,23 @@
     </div>
   </div>
 </section>
+
+<section id="art" data-section="art" hidden>
+  <div class="wrap">
+    <div class="head-row">
+      <div><span class="kicker">Art</span><h2>Paintings &amp; artwork.</h2></div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">←</button>
+  <button class="lb-btn lb-next" id="lb-next" aria-label="Next">→</button>
+  <div id="lb-media"></div>
+  <div class="cap" id="lb-cap"></div>
+</div>
 
 <section id="offhours">
   <div class="wrap">
@@ -298,6 +366,97 @@
 </section>
 
 <footer>© <span id="y">2026</span> Arnab Pal · Built by hand, hosted on GitHub Pages</footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+/* Sections switched on in config.json. Add ?preview to the URL to see them before they go live. */
+(async function () {
+  const preview = new URLSearchParams(location.search).has('preview');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const getJSON = async (url, fallback) => {
+    try { const r = await fetch(url, {cache: 'no-store'}); return r.ok ? await r.json() : fallback; }
+    catch (e) { return fallback; }
+  };
+  const show = name => document.querySelectorAll('[data-section="' + name + '"]').forEach(el => el.hidden = false);
+
+  const cfg = await getJSON('config.json', {});
+  const writing = cfg.writing || {}, art = cfg.art || {};
+
+  if (preview) {
+    const b = document.createElement('div');
+    b.className = 'preview-badge';
+    b.textContent = 'Preview mode: hidden sections are visible';
+    document.body.appendChild(b);
+  }
+
+  /* ---------- Writing ---------- */
+  if (writing.enabled || preview) {
+    show('writing');
+    const sub = document.getElementById('subscribe');
+    const base = (writing.substackUrl || '').replace(/\/+$/, '');
+    if (base) sub.href = base + '/subscribe'; else sub.hidden = true;
+
+    let posts = await getJSON('writing.json', []);
+    if (!posts.length && preview) {
+      posts = [
+        {title: 'Sample post: why gut health went mainstream', date: '2026-12-01', excerpt: 'This is placeholder text. Your real Substack posts appear here automatically once the feed is connected.', link: '#'},
+        {title: 'Sample post: what a press release is really for', date: '2026-11-18', excerpt: 'Another placeholder, showing how a second card sits next to the first.', link: '#'}
+      ];
+    }
+    const max = writing.maxPosts || 4;
+    if (posts.length) {
+      document.getElementById('posts').innerHTML = posts.slice(0, max).map(p => {
+        const d = p.date ? new Date(p.date).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) : '';
+        const thumb = p.image ? '<div class="thumb" style="background-image:url(\'' + esc(p.image) + '\')"></div>' : '';
+        return '<a class="post" href="' + esc(p.link) + '" target="_blank" rel="noopener">' +
+               thumb + '<div class="pb">' +
+               '<time>' + esc(d) + '</time><h3>' + esc(p.title) + '</h3><p>' + esc(p.excerpt) + '</p>' +
+               '<span class="more">Read on Substack →</span></div></a>';
+      }).join('');
+    }
+  }
+
+  /* ---------- Art ---------- */
+  let pieces = art.pieces || [];
+  if (!pieces.length && preview) {
+    const swatch = ['#FF5A36', '#2D4BFF', '#FFD23F', '#1FB57A', '#FF8FC7', '#7A5CFF'];
+    pieces = swatch.map((c, i) => ({title: 'Sample piece ' + (i + 1), year: '2026', medium: 'Placeholder', color: c, ratio: ['4/5', '1/1', '3/4', '5/4', '4/5', '2/3'][i]}));
+  }
+  if ((art.enabled || preview) && pieces.length) {
+    show('art');
+    const media = p => p.file
+      ? '<img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.outerHTML=\'<div class=ph style=background:#333></div>\'">'
+      : '<div class="ph" style="background:' + esc(p.color || '#444') + ';--ar:' + esc(p.ratio || '4/5') + '"></div>';
+    const meta = p => [p.medium, p.year].filter(Boolean).map(esc).join(' · ');
+    document.getElementById('gallery').innerHTML = pieces.map((p, i) =>
+      '<button class="piece" data-i="' + i + '" aria-label="View ' + esc(p.title) + '">' + media(p) +
+      '<figcaption><b>' + esc(p.title) + '</b>' + meta(p) + '</figcaption></button>').join('');
+
+    const lb = document.getElementById('lightbox');
+    let cur = 0;
+    const open = i => {
+      cur = (i + pieces.length) % pieces.length;
+      const p = pieces[cur];
+      document.getElementById('lb-media').innerHTML = media(p);
+      document.getElementById('lb-cap').innerHTML = '<b>' + esc(p.title) + '</b>' + meta(p);
+      lb.classList.add('open');
+    };
+    const close = () => lb.classList.remove('open');
+    document.getElementById('gallery').addEventListener('click', e => {
+      const b = e.target.closest('.piece'); if (b) open(+b.dataset.i);
+    });
+    document.getElementById('lb-close').onclick = close;
+    document.getElementById('lb-prev').onclick = () => open(cur - 1);
+    document.getElementById('lb-next').onclick = () => open(cur + 1);
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') open(cur - 1);
+      if (e.key === 'ArrowRight') open(cur + 1);
+    });
+  }
+})();
+</script>
 </body>
 </html>

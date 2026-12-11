@@ -1,0 +1,11 @@
+{
+  "writing": {
+    "enabled": false,
+    "substackUrl": "",
+    "maxPosts": 4
+  },
+  "art": {
+    "enabled": false,
+    "pieces": []
+  }
+}
