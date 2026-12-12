@@ -407,6 +407,32 @@
     .l-niser{top:140px;right:2%;left:auto}
     .l-kvpy{top:262px;left:4%;right:auto}
   }
+  /* ---------- small screens: stickers mixed into the hero, some behind the words, some in front ---------- */
+  @media (max-width:980px){
+    .hero .wrap{padding-bottom:150px}
+    .collage{position:absolute;inset:0;height:auto;max-width:none;margin:0;z-index:auto}
+    .hero .wrap{z-index:2}
+    .layer{z-index:1}                      /* behind the text */
+    .l-fish,.l-kvpy{z-index:3}            /* in front of it */
+    .l-mica{top:78px;right:-46px;left:auto}
+    .l-niser{top:auto;bottom:40px;right:-38px;left:auto}
+    .l-kvpy{top:auto;bottom:22px;left:auto;right:150px}
+    .l-fish{top:14px;right:3%}.l-fish img{width:86px;height:86px}
+    .l-fish .s-art figcaption{display:none}
+    .l-cat{display:block;top:auto;bottom:-14px;left:-26px;right:auto}.l-cat img{width:96px;height:96px}.l-cat figcaption{display:none}
+    .hero h1,.lede{position:relative}
+    .lede{background:color-mix(in srgb,var(--paper) 88%,transparent);padding:6px 8px;margin-left:-8px}
+  }
+  @media (min-width:641px) and (max-width:980px){
+    .l-mica{top:110px;right:4%}.l-niser{bottom:60px;right:4%}.l-kvpy{right:30%;bottom:30px}
+    .l-fish img{width:130px;height:130px}.l-fish{top:24px;right:30%}
+  }
+  @media (max-width:420px){
+    .s-mica{width:170px}.s-niser{width:190px}.s-kvpy{width:165px}
+    .l-kvpy{right:118px}
+    .l-mica{top:96px;right:-58px}
+    .l-fish{top:168px;right:-10px}.l-fish img{width:66px;height:66px}.l-fish .s-art{padding:6px}
+  }
   @media (min-width:641px) and (max-width:980px){
     .off{grid-template-columns:1fr 1fr}.off .t1{grid-column:1/-1}
     .skill:nth-child(n){grid-column:span 6}
