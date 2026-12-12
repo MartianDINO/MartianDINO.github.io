@@ -377,6 +377,17 @@
     .l-mica{top:10px;left:4%;right:auto}.l-niser{top:150px;right:4%}.l-kvpy{top:290px;left:12%;right:auto}
     .l-petri{top:20px;right:8%}.l-flask,.l-cat,.l-petri{display:none}.l-fish{top:0;right:4%}.l-fish img{width:120px;height:120px}
     .about,.off{grid-template-columns:1fr}
+    /* cards that fit: dates sit above the role, tiles share rows, thumbnails fill the card */
+    .row{grid-template-columns:1fr;gap:4px;padding:22px 24px}
+    .row .when{font-size:15px;font-stretch:112%}
+    .off{align-items:start}
+    .tile{padding:24px}
+    .tile h3{font-size:24px}
+    .thumbs{margin-top:16px;padding-right:10px}
+    .thumbs img{flex:1;width:0;height:auto;aspect-ratio:1;max-width:130px}
+    .projects{gap:22px}
+    .proj .top{height:110px}
+    .proj .body{padding:22px}
     .skill:nth-child(n){grid-column:span 12}
     .projects{grid-template-columns:1fr}
     .case .cbody{grid-template-columns:1fr}
@@ -396,6 +407,12 @@
     .l-niser{top:140px;right:2%;left:auto}
     .l-kvpy{top:262px;left:4%;right:auto}
   }
+  @media (min-width:641px) and (max-width:980px){
+    .off{grid-template-columns:1fr 1fr}.off .t1{grid-column:1/-1}
+    .skill:nth-child(n){grid-column:span 6}
+    .projects{grid-template-columns:1fr 1fr}
+    .proj:last-child:nth-child(odd){grid-column:1/-1}
+  }
   @media (max-width:640px){
     .track .piece,.shot,.dcard,.more-card{--ph:min(62vw,300px)}
     .pin-foot .progress{display:none}.pin-foot .view-all{margin-left:auto}
@@ -408,6 +425,9 @@
     .wrap{padding:0 20px}
     h2{margin-bottom:28px}
     .lede{font-size:18px}
+    .about .box{padding:22px}
+    .about .box p{font-size:16px}
+    .skill{padding:22px}
     .pin-foot{gap:12px}
     .pin-foot .arrow{width:44px;height:44px;font-size:19px}
     .s-mica,.s-niser,.s-kvpy{width:200px}
