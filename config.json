@@ -8,8 +8,8 @@
     "file": "cv.pdf"
   },
   "cvRequest": {
-    "enabled": false,
-    "endpoint": ""
+    "enabled": true,
+    "endpoint": "https://script.google.com/macros/s/AKfycbxhNXVajTLyqxNZluRkaqVWroMP4VSe57QOOsxsedSmMSHwAlEXnLwmQljeOwu_WdWgHA/exec"
   },
   "caseStudies": {
     "enabled": true,
