@@ -64,7 +64,26 @@
           }
         ]
       }
-    ]
+    ],
+    "stats": [
+      {
+        "value": "300+",
+        "label": "earned stories"
+      },
+      {
+        "value": "90",
+        "label": "newswire pickups"
+      },
+      {
+        "value": "28",
+        "label": "print clips"
+      },
+      {
+        "value": "55+",
+        "label": "premium (Category A) stories"
+      }
+    ],
+    "statsNote": "Totals since May 2026, across two launches, two new clinics, a summit and the doctor spokesperson programme. Newswire pickups are counted separately from earned coverage."
   },
   "writing": {
     "enabled": false,
