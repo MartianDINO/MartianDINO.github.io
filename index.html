@@ -105,6 +105,7 @@
   nav ul a{display:block;padding:7px 12px;text-decoration:none;font-weight:700;font-size:15px;border:2px solid transparent;border-radius:var(--r)}
   nav ul a:hover{border-color:var(--ink);background:var(--agar);color:var(--on-color)}
   .right{display:flex;align-items:center;gap:10px}
+  .menu-btn{display:none;font:inherit;font-weight:800;font-size:15px;height:42px;padding:0 14px;border:var(--b);border-radius:var(--r);background:var(--agar);color:var(--on-color);box-shadow:3px 3px 0 var(--line);cursor:pointer}
   .theme-btn{width:42px;height:42px;border:var(--b);border-radius:var(--r);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 
   /* ---------- hero: the one bold moment ---------- */
@@ -299,8 +300,7 @@
   .row-label{font-size:20px;display:inline-block;padding:4px 12px;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:var(--r);box-shadow:3px 3px 0 var(--line);margin-bottom:4px}
   .all-foot{display:flex;justify-content:flex-end;margin-top:18px}
   /* live-tile mosaic: big, wide and tall tiles packed like a phone home screen */
-  .mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(110px,13vw,170px);gap:14px;margin-top:26px;
-    grid-template-areas:"a a b c d d" "a a e c f g" "h i e j k k"}
+  .mosaic{display:grid;grid-template-columns:repeat(var(--cols,6),1fr);grid-auto-rows:var(--cell,clamp(100px,12vw,160px));gap:14px;margin-top:26px}
   .tile-live{position:relative;overflow:hidden;padding:0;font:inherit;cursor:zoom-in;background:var(--shot);border:3px solid var(--line);border-radius:var(--r);box-shadow:5px 5px 0 var(--line);transition:transform .12s,box-shadow .12s}
   .tile-live:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
   .tile-live .face{position:absolute;inset:0;transform:translateY(100%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -313,10 +313,11 @@
   .tile-live .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);border:1px solid rgba(0,0,0,.4)}
   .tile-live .dots i.on{background:#fff}
   @media (max-width:760px){
-    .mosaic{grid-template-columns:repeat(3,1fr);grid-auto-rows:30vw;grid-template-areas:none;grid-auto-flow:dense;gap:10px}
-    .mosaic .tile-live{grid-area:auto!important}
-    .mosaic .big{grid-column:span 2;grid-row:span 2}.mosaic .wide{grid-column:span 2}.mosaic .tall{grid-row:span 2}
-    .tile-live .tl-cap{opacity:1;font-size:11px;padding:16px 7px 6px}
+    .mosaic{--cols:4;--cell:calc((100vw - 40px - 24px) / 4);gap:8px}
+    .tile-live{border-width:2px;box-shadow:3px 3px 0 var(--line)}
+    .tile-live .tl-cap{font-size:11px;padding:16px 7px 6px}
+    .tile-live.s1 .tl-cap,.tile-live.s1 .dots{display:none}
+    .tile-live.big .tl-cap,.tile-live.wide .tl-cap{opacity:1}
   }
   .more-card{flex:none;align-self:stretch;min-height:var(--ph,clamp(220px,44vh,440px));width:200px;font:inherit;font-stretch:125%;font-weight:900;font-size:30px;line-height:1;text-align:left;padding:22px;background:var(--surface);color:var(--ink);border:3px solid var(--line);border-radius:var(--r);box-shadow:8px 8px 0 var(--line);cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:center}
   .more-card small{font-size:15px;font-weight:700;font-stretch:100%}
@@ -380,6 +381,20 @@
     .projects{grid-template-columns:1fr}
     .case .cbody{grid-template-columns:1fr}
     nav ul{display:none}
+    /* phone menu: a dropdown panel under the bar */
+    .menu-btn{display:block}
+    nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:var(--b);padding:8px 16px 14px;box-shadow:0 8px 0 rgba(0,0,0,.12)}
+    nav.open ul a{padding:11px 12px;font-size:17px;border-bottom:2px solid var(--grid)}
+    /* hero: tighter, and the stickers sit still in a tidy pile */
+    .hero .wrap{padding-top:34px}
+    .collage{height:380px;max-width:420px}
+    .layer{transform:none!important}
+    .sticker{padding:14px 16px;box-shadow:6px 6px 0 var(--line)}
+    .s-mica{width:190px}.s-niser{width:215px}.s-kvpy{width:185px}
+    .l-mica{top:6px;left:2%;right:auto}
+    .l-fish{top:0;right:2%}.l-fish img{width:105px;height:105px}
+    .l-niser{top:140px;right:2%;left:auto}
+    .l-kvpy{top:262px;left:4%;right:auto}
   }
   @media (max-width:640px){
     .track .piece,.shot,.dcard,.more-card{--ph:min(62vw,300px)}
@@ -388,7 +403,13 @@
     .posts{grid-template-columns:1fr}
     .row{grid-template-columns:1fr;gap:6px}
     section{padding:72px 0}
-    .sticker b{font-size:36px}
+    .sticker b{font-size:30px}
+    .sticker small{font-size:13px}
+    .wrap{padding:0 20px}
+    h2{margin-bottom:28px}
+    .lede{font-size:18px}
+    .pin-foot{gap:12px}
+    .pin-foot .arrow{width:44px;height:44px;font-size:19px}
     .s-mica,.s-niser,.s-kvpy{width:200px}
     .lb-prev,.lb-next{top:auto;bottom:20px}
   }
@@ -401,7 +422,7 @@
   <div class="wrap">
     <a class="logo" href="#top">Arnab Pal</a>
     <div class="right">
-      <ul>
+      <ul id="nav-list">
         <li><a href="#about">About</a></li>
         <li data-section="cases" hidden><a href="#cases">Work</a></li>
         <li><a href="#build">Builds</a></li>
@@ -413,6 +434,7 @@
         <li data-section="art" hidden><a href="#art">Art</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-list">Menu</button>
       <button class="theme-btn" id="theme-btn" aria-label="Switch to dark mode" title="Switch theme">☾</button>
     </div>
   </div>
@@ -678,6 +700,13 @@ document.getElementById('y').textContent = new Date().getFullYear();
 
 /* Sections switched on in config.json. Add ?preview to the URL to see them before they go live. */
 window.__galleries = {}; window.__CAP = 6;
+(function () {
+  const nav = document.querySelector('nav'), btn = document.getElementById('menu-btn');
+  const set = o => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Menu'; };
+  btn.onclick = () => set(!nav.classList.contains('open'));
+  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
 (async function () {
   const preview = new URLSearchParams(location.search).has('preview');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1013,14 +1042,40 @@ window.__galleries = {}; window.__CAP = 6;
 
 /* ---------- Live tiles: each tile holds a few pieces and slides to the next now and then ---------- */
 window.__mosaic = function (el, items, src, title, open) {
-  const AREAS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k'];
-  const SIZE = {a: 'big', c: 'tall', e: 'tall', d: 'wide', k: 'wide'};
-  const n = Math.min(AREAS.length, items.length);
+  /* Pack the grid with tiles of random sizes, different on every visit.
+     Desktop: 6 columns x 4 rows. Phone: 4 columns x 6 rows. */
+  const SIZES = [[2, 2, 'big', 3], [3, 2, 'big', 1], [2, 1, 'wide', 3], [1, 2, 'tall', 3], [1, 1, 's1', 4]];
+  const pack = (cols, rows, maxTiles) => {
+    for (let tries = 0; tries < 60; tries++) {
+      const grid = Array.from({length: rows}, () => Array(cols).fill(false));
+      const tiles = []; let bigs = 0;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (grid[r][c]) continue;
+        const fits = SIZES.filter(([w, h]) => c + w <= cols && r + h <= rows && [...Array(h)].every((_, y) => [...Array(w)].every((_, x) => !grid[r + y][c + x])));
+        let total = fits.reduce((t, f) => t + f[3], 0), roll = Math.random() * total, pick = fits[fits.length - 1];
+        for (const f of fits) { roll -= f[3]; if (roll < 0) { pick = f; break; } }
+        const [w, h, cls] = pick;
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) grid[r + y][c + x] = true;
+        if (cls === 'big') bigs++;
+        tiles.push({r, c, w, h, cls});
+      }
+      if (tiles.length <= maxTiles && bigs >= 1 && bigs <= 3) return tiles;
+    }
+    /* fallback: a plain grid */
+    return Array.from({length: cols * rows}, (_, i) => ({r: Math.floor(i / cols), c: i % cols, w: 1, h: 1, cls: 's1'})).slice(0, maxTiles);
+  };
+  const phone = matchMedia('(max-width:760px)');
+  const layout = phone.matches ? pack(4, 6, items.length) : pack(6, 4, items.length);
+  const n = layout.length;
+  const AREAS = layout.map(t => (t.r + 1) + ' / ' + (t.c + 1) + ' / span ' + t.h + ' / span ' + t.w);
+  const SIZE = layout.map(t => t.cls);
+  const gen = el.__gen = (el.__gen || 0) + 1;
+  if (!el.__mq) { el.__mq = true; phone.addEventListener('change', () => window.__mosaic(el, items, src, title, open)); }
   const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   /* deal pieces round-robin so every piece lives on some tile */
-  const stacks = AREAS.slice(0, n).map(() => []);
+  const stacks = layout.map(() => []);
   items.forEach((p, i) => stacks[i % n].push(i));
-  el.innerHTML = stacks.map((st, t) => '<button class="tile-live ' + (SIZE[AREAS[t]] || '') + '" style="grid-area:' + AREAS[t] + '" data-t="' + t + '">' +
+  el.innerHTML = stacks.map((st, t) => '<button class="tile-live ' + SIZE[t] + '" style="grid-area:' + AREAS[t] + '" data-t="' + t + '">' +
     st.map((i, k) => '<span class="face' + (k ? '' : ' on') + '"><img src="' + esc(src(items[i])) + '" alt="" loading="lazy"></span>').join('') +
     '<span class="tl-cap"></span>' + (st.length > 1 ? '<span class="dots">' + st.map((_, k) => '<i' + (k ? '' : ' class="on"') + '></i>').join('') + '</span>' : '') + '</button>').join('');
   const cur = stacks.map(() => 0);
@@ -1043,6 +1098,7 @@ window.__mosaic = function (el, items, src, title, open) {
   let visible = false, last = -1;
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(el);
   const tick = () => {
+    if (el.__gen !== gen) return;
     if (visible && !document.hidden && !el.matches(':hover')) {
       const live = stacks.map((s, t) => s.length > 1 ? t : -1).filter(t => t >= 0 && t !== last);
       if (live.length) { last = live[Math.floor(Math.random() * live.length)]; flip(last); }
