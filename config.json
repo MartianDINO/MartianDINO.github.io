@@ -9,7 +9,62 @@
   },
   "caseStudies": {
     "enabled": false,
-    "items": []
+    "items": [
+      {
+        "tag": "Launch PR",
+        "title": "Launching a digital health business",
+        "hook": "234 stories from one launch, including PTI and ANI wire pickups and print in the Times of India.",
+        "challenge": "Introduce a brand-new digital health business to the national press, where most readers had never heard of the category.",
+        "approach": "I ran the launch PR: the release, the pitches to health and business desks, wire distribution and the follow-ups.",
+        "result": "234 stories in the launch window, with pickups on both national wires and in print.",
+        "metrics": [
+          {
+            "value": "234",
+            "label": "stories"
+          },
+          {
+            "value": "2",
+            "label": "national wires"
+          }
+        ]
+      },
+      {
+        "tag": "Event PR",
+        "title": "A healthcare reform summit with 20+ speakers",
+        "hook": "21 stories for a one-day summit on reimagining Indian healthcare.",
+        "challenge": "A summit is a one-day story. The coverage had to come from the ideas on stage, not the event itself.",
+        "approach": "I planned PR around the speakers: briefing notes, quotes worth printing and pitches built on what they would say.",
+        "result": "21 stories from one day of panels.",
+        "metrics": [
+          {
+            "value": "21",
+            "label": "stories"
+          },
+          {
+            "value": "20+",
+            "label": "speakers"
+          }
+        ]
+      },
+      {
+        "tag": "Thought leadership",
+        "title": "Turning doctors into media voices",
+        "hook": "A spokesperson programme that landed 24 premium stories in a single month.",
+        "challenge": "Health desks want named experts who can speak to the news quickly. Most clinicians aren't set up for that.",
+        "approach": "I built a doctor spokesperson programme: matching doctors to topics, preparing them and pitching them to premium outlets.",
+        "result": "24 premium (Category A) stories in November 2026 alone, 19 of them in print.",
+        "metrics": [
+          {
+            "value": "24",
+            "label": "premium stories in a month"
+          },
+          {
+            "value": "19",
+            "label": "in print"
+          }
+        ]
+      }
+    ]
   },
   "writing": {
     "enabled": false,
