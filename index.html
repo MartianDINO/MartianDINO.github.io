@@ -368,6 +368,12 @@
   .links a:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--line)}
   .cform{max-width:640px;margin-top:48px;background:var(--surface);color:var(--on-color);border:3px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:10px 10px 0 var(--line);display:grid;gap:16px}
   .cform h3{font-size:26px}
+  dialog.cvreq{border:none;padding:0;background:transparent;max-width:min(560px,92vw);width:100%;overflow:visible;margin:auto}
+  dialog.cvreq::backdrop{background:rgba(0,0,0,.6)}
+  dialog.cvreq .cform{margin:0;position:relative;max-width:none}
+  dialog.cvreq p{font-size:16px}
+  .cvr-close{position:absolute;top:14px;right:14px;width:42px;height:42px;font-size:18px}
+  dialog.cvreq h3{padding-right:52px}
   .cform label{font-weight:700;font-size:15px;display:grid;gap:6px}
   .cform input,.cform textarea{font:inherit;font-size:17px;padding:12px 14px;border:3px solid var(--line);border-radius:var(--r);background:var(--paper);color:var(--on-color)}
   .cform textarea{min-height:130px;resize:vertical}
@@ -506,7 +512,7 @@
     <div class="cta">
       <a class="btn blue" href="#build">See what I've built</a>
       <a class="btn white" href="#contact">Get in touch</a>
-      <a class="btn" data-section="cv" data-cv href="cv.pdf" download hidden>Download CV</a>
+      <a class="btn" data-section="cv" data-cv href="cv.pdf" download hidden>Download CV</a><button class="btn" data-section="cvreq" data-cvreq hidden>Get my CV</button>
     </div>
   </div>
 
@@ -697,6 +703,19 @@
   </div>
 </section>
 
+<dialog class="cvreq" id="cv-request" aria-labelledby="cvr-title">
+  <form id="cvr-form" class="cform" novalidate>
+    <button type="button" class="lb-btn cvr-close" id="cvr-close" aria-label="Close">✕</button>
+    <h3 id="cvr-title">Get my CV in your inbox</h3>
+    <p>Leave your email and the PDF lands there in a minute or two. I'll see who asked, and that's all I do with it.</p>
+    <label>Your email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+    <label>Name and company (optional)<input type="text" name="name" autocomplete="organization"></label>
+    <label class="hp" aria-hidden="true">Leave this empty<input type="text" name="company_url" tabindex="-1" autocomplete="off"></label>
+    <button class="btn blue" type="submit">Send me the CV</button>
+    <p class="status" id="cvr-status" role="status"></p>
+  </form>
+</dialog>
+
 <div class="allview" id="allview" role="dialog" aria-modal="true" aria-labelledby="av-title" hidden>
   <div class="wrap av-head"><h2 id="av-title"></h2><button class="lb-btn av-close" id="av-close" aria-label="Close">✕</button></div>
   <div class="wrap"><div class="av-grid" id="av-grid"></div></div>
@@ -737,7 +756,7 @@
       <a href="https://www.linkedin.com/in/arnab-pa1" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/MartianDINO" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.instagram.com/arnab.pa1/" target="_blank" rel="noopener">Instagram</a>
-      <a data-section="cv" data-cv href="cv.pdf" download hidden>Download CV (PDF)</a>
+      <a data-section="cv" data-cv href="cv.pdf" download hidden>Download CV (PDF)</a><a href="#cv-request" data-section="cvreq" data-cvreq hidden>Get my CV by email</a>
     </div>
     <form class="cform" id="cform" data-section="form" hidden>
       <h3>Or send me a message</h3>
@@ -953,6 +972,30 @@ window.__galleries = {}; window.__CAP = 6;
   if (cv.enabled || preview) {
     document.querySelectorAll('[data-cv]').forEach(a => a.setAttribute('href', cv.file || 'cv.pdf'));
     show('cv');
+  }
+
+  /* ---------- CV by email (Google Apps Script web app) ---------- */
+  const cr = cfg.cvRequest || {};
+  if ((cr.enabled && cr.endpoint) || preview) {
+    show('cvreq');
+    const dlg = document.getElementById('cv-request'), f = document.getElementById('cvr-form'), st = document.getElementById('cvr-status');
+    document.querySelectorAll('[data-cvreq]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); st.textContent = ''; dlg.showModal(); f.email.focus(); }));
+    document.getElementById('cvr-close').onclick = () => dlg.close();
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!f.email.value || !f.email.checkValidity()) { st.textContent = 'That email doesn\u2019t look right.'; return; }
+      if (f.company_url.value) { st.textContent = 'Sent.'; return; }
+      if (!cr.endpoint) { st.textContent = 'Preview only: the form isn\u2019t connected yet.'; return; }
+      const btn = f.querySelector('button[type=submit]'); btn.disabled = true; st.textContent = 'Sending\u2026';
+      try {
+        await fetch(cr.endpoint, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({email: f.email.value, name: f.name.value, page: location.href})});
+        st.textContent = 'Done. Check your inbox (and spam, just in case) for an email from Arnab.';
+        f.reset();
+        if (window.goatcounter && goatcounter.count) goatcounter.count({path: 'cv-request', event: true});
+      } catch (err) { st.textContent = 'Something went wrong. Email me at arnab8351pal@gmail.com instead.'; }
+      btn.disabled = false;
+    });
   }
 
   /* ---------- Case studies ---------- */
