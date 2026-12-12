@@ -12,11 +12,11 @@
     "items": [
       {
         "tag": "Launch PR",
-        "title": "Launching a digital health business",
-        "hook": "234 stories from one launch, including PTI and ANI wire pickups and print in the Times of India.",
-        "challenge": "Introduce a brand-new digital health business to the national press, where most readers had never heard of the category.",
-        "approach": "I ran the launch PR: the release, the pitches to health and business desks, wire distribution and the follow-ups.",
-        "result": "234 stories in the launch window, with pickups on both national wires and in print.",
+        "title": "Launching a new digital health vertical",
+        "hook": "234 stories, with PTI and ANI wire pickups and print in the Times of India.",
+        "challenge": "The launch was brought forward, and the product stayed under wraps until the day itself. That left no product story to pitch ahead of time, and only a small press gathering to work with.",
+        "approach": "We built the hook on the business instead: a new vertical and the size of the investment behind it. I ran the press release and press conference with our agency, and the business angle brought in reporters from the Times of India, the Economic Times and Moneycontrol.",
+        "result": "234 stories, including PTI and ANI syndication, print in the Times of India and Financial Express, and a strong run of Category A coverage.",
         "metrics": [
           {
             "value": "234",
@@ -30,11 +30,11 @@
       },
       {
         "tag": "Event PR",
-        "title": "A healthcare reform summit with 20+ speakers",
-        "hook": "21 stories for a one-day summit on reimagining Indian healthcare.",
-        "challenge": "A summit is a one-day story. The coverage had to come from the ideas on stage, not the event itself.",
-        "approach": "I planned PR around the speakers: briefing notes, quotes worth printing and pitches built on what they would say.",
-        "result": "21 stories from one day of panels.",
+        "title": "A two-day summit on reforming healthcare",
+        "hook": "21 organic stories for our own summit, with Prajavani the standout.",
+        "challenge": "The summit ran back to back with the launch, right after the Diwali break, when few journalists were in the city, at a venue that took some effort to reach.",
+        "approach": "My job was organic reach, with no paid push. I pitched the people and the ideas: speakers such as Dr Devi Shetty, Nachiket Mor and Sharad Sharma, and lines from the stage like “make doctors employees, not contractors”.",
+        "result": "21 stories across online and broadcast outlets, led by Prajavani.",
         "metrics": [
           {
             "value": "21",
@@ -43,20 +43,24 @@
           {
             "value": "20+",
             "label": "speakers"
+          },
+          {
+            "value": "2",
+            "label": "days"
           }
         ]
       },
       {
         "tag": "Thought leadership",
-        "title": "Turning doctors into media voices",
-        "hook": "A spokesperson programme that landed 24 premium stories in a single month.",
-        "challenge": "Health desks want named experts who can speak to the news quickly. Most clinicians aren't set up for that.",
-        "approach": "I built a doctor spokesperson programme: matching doctors to topics, preparing them and pitching them to premium outlets.",
-        "result": "24 premium (Category A) stories in November 2026 alone, 19 of them in print.",
+        "title": "Putting clinic experts in the news",
+        "hook": "24 premium stories, 19 of them in print, built on our doctors’ expertise.",
+        "challenge": "Health desks want credible experts who can speak to the news, and doctors are busy treating patients.",
+        "approach": "I turn the clinics’ doctors into sources in three ways: bylined pieces they write, expert quotes for other reporters’ stories, and data or story ideas that journalists build their own pieces on, quoting the doctor.",
+        "result": "Features such as an OCD explainer that ran across New Indian Express editions, plus stories in Bangalore Mirror, Vijaya Karnataka and Firstpost.",
         "metrics": [
           {
             "value": "24",
-            "label": "premium stories in a month"
+            "label": "premium stories"
           },
           {
             "value": "19",
