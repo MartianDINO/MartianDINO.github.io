@@ -2,6 +2,8 @@
 
 Arnab Pal's portfolio. Live at https://martiandino.github.io
 
+How the code works, file by file: [docs/CODE-GUIDE.md](docs/CODE-GUIDE.md).
+
 Everything optional is switched on in **`config.json`**. To edit it on GitHub, open the file, click the pencil icon, change it, then click **Commit changes**. The site updates within a minute or two.
 
 ## Preview before going live
@@ -57,4 +59,4 @@ Newest essays show first. The link can point anywhere: Substack, Medium, a PDF i
 
 ### What changes on each visit
 
-The scrolling band picks two word pairs from a pool, the "click to open" hints under each gallery rotate, the contact line and Longform intro have a few versions, and gallery cards land at slightly different angles. Edit the pools in `index.html` (search for `data-pick` and `pairs`).
+The scrolling band picks two word pairs from a pool, the "click to open" hints under each gallery rotate, the contact line and Longform intro have a few versions, and gallery cards land at slightly different angles. Edit the pools in `index.html` (search for `data-pick`, and the `lab` and `desk` word lists).
