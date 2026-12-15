@@ -36,7 +36,7 @@
     --surface:#fff;      /* white cards inside coloured sections */
     --agar:#FFD23F;      /* bold yellow */
     --stain:#FF6B6B;     /* coral pink */
-    --litmus:#74B0FF;    /* sky blue */
+    --litmus:#74B9FF;    /* sky blue */
     --chloro:#88D498;    /* soft green */
     --orange:#FFA552; --lilac:#B8A9FA;
     --on-color:#000;     /* text on coloured fills */
@@ -57,7 +57,7 @@
     --ink:#FFFDF5; --line:#FFFDF5;
     --card:#161616; --surface:#161616;
     /* the palette colours stay bright: they read well on near-black, with black text on them */
-    --agar:#FFD23F; --stain:#FF6B6B; --litmus:#74B0FF; --chloro:#88D498;
+    --agar:#FFD23F; --stain:#FF6B6B; --litmus:#74B9FF; --chloro:#88D498;
     --orange:#FFA552; --lilac:#B8A9FA;
     --on-color:#000; --on-litmus:#000;
     --deep:#000; --deep-ink:#FFFDF5;
@@ -839,7 +839,7 @@ window.__galleries = {}; window.__CAP = 6;
   /* ---------- Art ---------- */
   let pieces = art.pieces || [];
   if (!pieces.length && preview) {
-    const swatch = ['#FF6B6B', '#74B0FF', '#FFD23F', '#88D498', '#FFA552', '#B8A9FA'];
+    const swatch = ['#FF6B6B', '#74B9FF', '#FFD23F', '#88D498', '#FFA552', '#B8A9FA'];
     pieces = swatch.map((c, i) => ({title: 'Sample piece ' + (i + 1), year: '2026', medium: 'Placeholder', color: c, ratio: ['4/5', '1/1', '3/4', '5/4', '4/5', '2/3'][i]}));
   }
   if ((art.enabled || preview) && pieces.length) {
