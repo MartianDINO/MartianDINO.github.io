@@ -43,7 +43,7 @@ The first case study opens automatically. Leave `metrics` as `[]` if you have no
 ```json
 { "file": "art/sunset.jpg", "title": "Sunset over the Hooghly", "year": "2023", "medium": "Watercolour" }
 ```
-JPGs under about 500 KB keep the page fast.
+JPGs under about 500 KB keep the page fast. The galleries show small WebP copies kept in a `t/` folder inside `art/`, `photos/` and `design/`; the lightbox opens your original. A GitHub Action makes these copies by itself when you push new pictures (or run `python3 scripts/make_thumbs.py`). Until they exist, the original shows instead.
 
 To hide anything again, set `enabled` back to `false`.
 
