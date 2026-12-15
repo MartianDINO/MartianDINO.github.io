@@ -24,7 +24,10 @@
    if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
    document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/wdth.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- the font loads without holding up the first paint; text shows in the fallback font for a moment -->
+<link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/wdth.css" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo/wdth.css"></noscript>
 <style>
   :root{
     /* ---- light palette: lab notebook in daylight ---- */
@@ -526,14 +529,14 @@
     <div class="layer l-petri" data-depth="-0.18">
       <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="#fff" stroke="#000" stroke-width="4"/><circle cx="75" cy="75" r="56" fill="#FFC93C" stroke="#000" stroke-width="3"/><circle cx="55" cy="60" r="9" fill="#FF3EA5" stroke="#000" stroke-width="3"/><circle cx="92" cy="54" r="6" fill="#00C875" stroke="#000" stroke-width="3"/><circle cx="85" cy="95" r="11" fill="#3D5AFE" stroke="#000" stroke-width="3"/><circle cx="56" cy="96" r="5" fill="#fff" stroke="#000" stroke-width="3"/></svg>
     </div>
-    <div class="layer l-cat" data-depth="0.2"><figure class="sticker s-art" style="transform:rotate(-8deg)"><img src="art/neon-cat.jpg" alt="" width="150" height="150"><figcaption>Fig. 5, Neon cat</figcaption></figure></div>
+    <div class="layer l-cat" data-depth="0.2"><figure class="sticker s-art" style="transform:rotate(-8deg)"><img src="art/t/neon-cat-400.webp" alt="" width="150" height="150" decoding="async"><figcaption>Fig. 5, Neon cat</figcaption></figure></div>
     <div class="layer l-mica" data-depth="0.28"><div class="sticker s-mica"><b>MICA</b><small>MBA, Marketing and consulting<br>2024–26</small></div></div>
     <div class="layer l-niser" data-depth="0.12"><div class="sticker s-niser"><b>NISER</b><small>Integrated M.Sc., Life Sciences<br>Neuroscience research, CGPA 8.85</small></div></div>
     <div class="layer l-kvpy" data-depth="0.42"><div class="sticker s-kvpy"><b>KVPY</b><small>DST Fellow and<br>INSPIRE Scholar</small></div></div>
     <div class="layer l-flask" data-depth="-0.3">
       <svg width="120" height="150" viewBox="0 0 120 150"><path d="M44 8h32M48 8v44L12 130a8 8 0 0 0 7 12h82a8 8 0 0 0 7-12L72 52V8" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M27 100h66l15 30a8 8 0 0 1-7 12H19a8 8 0 0 1-7-12z" fill="#00C875" stroke="#000" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="118" r="6" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="70" cy="86" r="4" fill="#fff" stroke="#000" stroke-width="3"/></svg>
     </div>
-    <div class="layer l-fish" data-depth="0.55"><figure class="sticker s-art" style="transform:rotate(4deg)"><img src="art/new-year-old-fish.jpg" alt="" width="190" height="190"><figcaption>Fig. 2, New year old fish</figcaption></figure></div>
+    <div class="layer l-fish" data-depth="0.55"><figure class="sticker s-art" style="transform:rotate(4deg)"><img src="art/t/new-year-old-fish-400.webp" alt="" width="190" height="190" decoding="async"><figcaption>Fig. 2, New year old fish</figcaption></figure></div>
   </div>
 </header>
 
@@ -745,9 +748,9 @@
         <p style="margin-top:14px"><a href="https://www.instagram.com/arnab.pa1/" target="_blank" rel="noopener">Follow @arnab.pa1 on Instagram</a></p>
       </div>
       <div class="tile t2"><h3>Painting</h3><p>Where the design habit started, long before brand guidelines.</p>
-        <a class="thumbs" href="#art" data-section="art" hidden aria-label="See the art gallery"><img src="art/apple.jpg" alt="" loading="lazy"><img src="art/raven.jpg" alt="" loading="lazy"><img src="art/sailboat.jpg" alt="" loading="lazy"></a></div>
+        <a class="thumbs" href="#art" data-section="art" hidden aria-label="See the art gallery"><img src="art/t/apple-400.webp" alt="" loading="lazy"><img src="art/t/raven-400.webp" alt="" loading="lazy"><img src="art/t/sailboat-400.webp" alt="" loading="lazy"></a></div>
       <div class="tile t3"><h3>Photography</h3><p>Stepwells, bridges, street corners and a lot of cats. Chasing film looks is how FilmCam happened.</p>
-        <a class="thumbs" href="#photos" data-section="photos" hidden aria-label="See the photographs"><img src="photos/stepwell.jpg" alt="" loading="lazy"><img src="photos/black-cat.jpg" alt="" loading="lazy"><img src="photos/bridge.jpg" alt="" loading="lazy"></a></div>
+        <a class="thumbs" href="#photos" data-section="photos" hidden aria-label="See the photographs"><img src="photos/t/stepwell-400.webp" alt="" loading="lazy"><img src="photos/t/black-cat-400.webp" alt="" loading="lazy"><img src="photos/t/bridge-400.webp" alt="" loading="lazy"></a></div>
     </div>
   </div>
 </section>
@@ -783,6 +786,17 @@ document.getElementById('y').textContent = new Date().getFullYear();
 
 /* Sections switched on in config.json. Add ?preview to the URL to see them before they go live. */
 window.__galleries = {}; window.__CAP = 6;
+/* Galleries show small WebP copies from each folder's t/ folder (made by scripts/make_thumbs.py,
+   or by the "Make gallery thumbnails" action on push). The lightbox still opens the original.
+   If a thumbnail is missing the original loads instead. */
+window.__timg = (file, alt) => {
+  const e = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const m = /^(.*\/)([^/]+)\.(jpe?g|png)$/i.exec(file || '');
+  if (!m) return '<img src="' + e(file) + '" alt="' + e(alt) + '" loading="lazy">';
+  const t = w => e(m[1] + 't/' + m[2] + '-' + w + '.webp');
+  return '<img src="' + t(400) + '" srcset="' + t(400) + ' 400w, ' + t(800) + ' 800w" sizes="auto, (max-width:760px) 50vw, 400px" alt="' + e(alt) +
+    '" loading="lazy" decoding="async" data-full="' + e(file) + '" onerror="if(this.dataset.full){this.removeAttribute(\'srcset\');this.src=this.dataset.full;delete this.dataset.full}">';
+};
 (function () {
   const nav = document.querySelector('nav'), btn = document.getElementById('menu-btn');
   const set = o => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Menu'; };
@@ -794,7 +808,7 @@ window.__galleries = {}; window.__CAP = 6;
   const preview = new URLSearchParams(location.search).has('preview');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const getJSON = async (url, fallback) => {
-    try { const r = await fetch(url, {cache: 'no-store'}); return r.ok ? await r.json() : fallback; }
+    try { const r = await fetch(url, {cache: 'no-cache'}); return r.ok ? await r.json() : fallback; }
     catch (e) { return fallback; }
   };
   const show = name => document.querySelectorAll('[data-section="' + name + '"]').forEach(el => el.hidden = false);
@@ -848,7 +862,7 @@ window.__galleries = {}; window.__CAP = 6;
       ? '<img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.outerHTML=\'<div class=ph style=background:#333></div>\'">'
       : '<div class="ph" style="background:' + esc(p.color || '#444') + ';--ar:' + esc(p.ratio || '4/5') + '"></div>';
     const meta = p => [p.medium, p.year].filter(Boolean).map(esc).join(', ');
-    window.__galleries.art = {items: pieces, title: 'Paintings and artwork', thumb: p => media(p), cap: (p, i) => '<b>Fig. ' + (i + 1) + ', ' + esc(p.title) + '</b>' + meta(p), open: i => open(i)};
+    window.__galleries.art = {items: pieces, title: 'Paintings and artwork', thumb: p => p.file ? window.__timg(p.file, '') : media(p), cap: (p, i) => '<b>Fig. ' + (i + 1) + ', ' + esc(p.title) + '</b>' + meta(p), open: i => open(i)};
     window.__mosaic(document.getElementById('gallery'), pieces, p => p.file, p => p.title, i => open(i));
     document.querySelectorAll('#gallery img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
     window.__hscrollRefresh && window.__hscrollRefresh();
@@ -885,7 +899,7 @@ window.__galleries = {}; window.__CAP = 6;
   if (ph.enabled && shots.length) {
     show('photos');
     const t = document.getElementById('photo-track');
-    window.__galleries.photos = {items: shots, title: 'Things I noticed', thumb: p => '<img src="' + esc(p.file) + '" alt="" loading="lazy">', cap: p => '<b>' + esc(p.title) + '</b>' + esc(p.place || ''), open: i => openP(i)};
+    window.__galleries.photos = {items: shots, title: 'Things I noticed', thumb: p => window.__timg(p.file, ''), cap: p => '<b>' + esc(p.title) + '</b>' + esc(p.place || ''), open: i => openP(i)};
     window.__mosaic(t, shots, p => p.file, p => p.title, i => openP(i));
     t.querySelectorAll('img').forEach(im => im.addEventListener('load', () => window.__hscrollRefresh && window.__hscrollRefresh(), {once: true}));
     const lb = document.getElementById('lightbox');
@@ -907,8 +921,8 @@ window.__galleries = {}; window.__CAP = 6;
   if (dz.enabled && dItems.length) {
     show('design');
     const t = document.getElementById('design-track');
-    window.__galleries.design = {items: dItems, title: 'Posters, decks and a magazine', thumb: p => '<img src="' + esc(p.file) + '" alt="" loading="lazy">', cap: p => '<b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')), open: i => openD(i)};
-    const card = (p, i) => '<button class="dcard" data-i="' + i + '" aria-label="View ' + esc(p.title) + '"><img src="' + esc(p.file) + '" alt="' + esc(p.title) + '" loading="lazy"><figcaption><b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')) + '</figcaption></button>';
+    window.__galleries.design = {items: dItems, title: 'Posters, decks and a magazine', thumb: p => window.__timg(p.file, ''), cap: p => '<b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')), open: i => openD(i)};
+    const card = (p, i) => '<button class="dcard" data-i="' + i + '" aria-label="View ' + esc(p.title) + '">' + window.__timg(p.file, p.title) + '<figcaption><b>' + esc(p.title) + '</b>' + esc([p.note, p.year].filter(Boolean).join(', ')) + '</figcaption></button>';
     const t2 = document.getElementById('print-track');
     t.innerHTML = dItems.map((p, i) => p.kind === 'print' ? '' : card(p, i)).join('');
     t2.innerHTML = dItems.map((p, i) => p.kind === 'print' ? card(p, i) : '').join('');
@@ -1186,7 +1200,7 @@ window.__mosaic = function (el, items, src, title, open) {
   const stacks = layout.map(() => []);
   items.forEach((p, i) => stacks[i % n].push(i));
   el.innerHTML = stacks.map((st, t) => '<button class="tile-live ' + SIZE[t] + '" style="grid-area:' + AREAS[t] + '" data-t="' + t + '">' +
-    st.map((i, k) => '<span class="face' + (k ? '' : ' on') + '"><img src="' + esc(src(items[i])) + '" alt="" loading="lazy"></span>').join('') +
+    st.map((i, k) => '<span class="face' + (k ? '' : ' on') + '">' + window.__timg(src(items[i]), '') + '</span>').join('') +
     '<span class="tl-cap"></span>' + (st.length > 1 ? '<span class="dots">' + st.map((_, k) => '<i' + (k ? '' : ' class="on"') + '></i>').join('') + '</span>' : '') + '</button>').join('');
   const cur = stacks.map(() => 0);
   const tiles = [...el.children];
